@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rota 2.0</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>🧭 Rota 2.0</h1>
+    <p class="motto">İki günü eşit olan zarardadır.</p>
+
+    <!-- Giriş / kayıt ekranı -->
+    <section id="auth-screen">
+      <div class="tabs">
+        <button id="tab-login" class="tab active">Giriş yap</button>
+        <button id="tab-register" class="tab">Kayıt ol</button>
+      </div>
+
+      <form id="auth-form">
+        <label>E-posta
+          <input type="email" id="email" required autocomplete="email">
+        </label>
+        <label>Şifre
+          <input type="password" id="password" required minlength="8" autocomplete="current-password">
+        </label>
+        <button type="submit" id="submit-btn">Giriş yap</button>
+      </form>
+
+      <button id="forgot-btn" class="link">Şifremi unuttum</button>
+    </section>
+
+    <!-- E-posta doğrulama bekleme ekranı -->
+    <section id="verify-screen" hidden>
+      <p>📩 <b id="verify-email"></b> adresine bir doğrulama linki gönderdik.</p>
+      <p>Linke tıkla, sonra aşağıdaki butona bas.</p>
+      <button id="check-verified-btn">Doğruladım</button>
+      <button id="resend-btn" class="link">Linki tekrar gönder</button>
+      <button class="link logout-btn">Çıkış yap</button>
+    </section>
+
+    <!-- Giriş yapılınca açılan ekran -->
+    <section id="home-screen" hidden>
+      <p>Hoş geldin, <b id="user-email"></b> 👋</p>
+      <p class="muted">Hesap sistemi çalışıyor. Sıradaki adım: tanışma soruları.</p>
+      <button class="link logout-btn">Çıkış yap</button>
+    </section>
+
+    <p id="message" role="status"></p>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
