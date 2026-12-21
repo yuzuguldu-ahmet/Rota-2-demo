@@ -60,6 +60,10 @@
     <h2>Seni biraz tanıyalım 👋</h2>
     <label>Adın:</label>
     <input id="ob-name" placeholder="Ahmet">
+    <label>Hangi kademedesin?</label>
+    <select id="ob-kademe">
+      <option>Ortaokul</option><option selected>Lise</option><option>Üniversite</option>
+    </select>
     <label>Günde kaç saat serbest zamanın var?</label>
     <select id="ob-free">
       <option>1 saat</option><option selected>2 saat</option><option>3 saat</option><option>4 saat+</option>
@@ -73,8 +77,8 @@
       <div class="chip" data-v="Dil öğrenme">🗣️ Dil öğrenme</div>
       <div class="chip" data-v="Okuma">📚 Okuma</div>
     </div>
-    <label>Büyük hedefin:</label>
-    <input id="ob-goal" placeholder="MIT" value="MIT">
+    <label>Büyük hedefin (yoksa boş bırak, sana öneririm):</label>
+    <input id="ob-goal" placeholder="örn: MIT — boş bırakabilirsin">
     <button class="gap" style="width:100%" id="ob-save">Rotamı oluştur 🚀</button>
   </div>
 </div>
@@ -87,13 +91,30 @@
   </div>
 
   <div class="tabbar">
-    <button data-tab="program" class="on">📅 Program</button>
+    <button data-tab="plan" class="on">🎯 Plan</button>
+    <button data-tab="program">📅 Program</button>
     <button data-tab="okuma">📚 Okuma</button>
     <button data-tab="profil">👤 Profil</button>
   </div>
 
+  <!-- PLAN -->
+  <div id="tab-plan">
+    <div class="card" id="goalSuggest" style="display:none;border-color:#3a5;">
+      <h2>🎯 Hedef önerisi</h2>
+      <p class="muted">Hedef belirtmedin, ilgi alanlarına göre öneri:</p>
+      <p class="gap" id="suggestText" style="font-size:1.1rem;color:#7ff0a8;"></p>
+      <button class="sm gap" id="acceptGoal">Bunu hedefim yap</button>
+    </div>
+    <div class="card">
+      <h2>Günlük çalışma planı</h2>
+      <p class="muted small" id="planInfo"></p>
+      <div id="plan" class="gap"></div>
+      <p class="muted small gap">Plan kademene, hedefine ve serbest zamanına göre otomatik hazırlandı. Profilden değiştirebilirsin.</p>
+    </div>
+  </div>
+
   <!-- PROGRAM -->
-  <div id="tab-program">
+  <div id="tab-program" class="hidden">
     <div class="card">
       <h2>Ders programı</h2>
       <p class="muted">Programını iki şekilde ekleyebilirsin.</p>
@@ -194,7 +215,7 @@ $("#ob-save").onclick=()=>{
   const ad=$("#ob-name").value.trim()||"Ahmet";
   const ilgi=[...$$("#ob-interests .chip.on")].map(c=>c.dataset.v);
   data={
-    profil:{ ad, serbest:$("#ob-free").value, ilgi, hedef:$("#ob-goal").value.trim()||"MIT" },
+    profil:{ ad, kademe:$("#ob-kademe").value, serbest:$("#ob-free").value, ilgi, hedef:$("#ob-goal").value.trim() },
     program:[],
     kitaplar:JSON.parse(JSON.stringify(VARSAYILAN_KITAPLAR)),
     okumaBitis:"5 Nisan 2027"
@@ -208,16 +229,95 @@ $("#ob-save").onclick=()=>{
 function showApp(){
   $("#app").classList.remove("hidden");
   $("#hi").textContent="Merhaba "+esc(data.profil.ad)+" 👋";
-  $("#goalLine").textContent="Hedef: "+esc(data.profil.hedef)+" · her şey "+esc(data.profil.hedef)+" için";
-  renderSchedule(); renderBooks(); renderProfile();
+  const h=data.profil.hedef;
+  $("#goalLine").textContent = h ? ("Hedef: "+esc(h)) : "Hedef henüz belirlenmedi";
+  renderPlan(); renderSchedule(); renderBooks(); renderProfile();
 }
 
 /* sekmeler */
 $$(".tabbar button").forEach(b=>b.onclick=()=>{
   $$(".tabbar button").forEach(x=>x.classList.remove("on"));
   b.classList.add("on");
-  ["program","okuma","profil"].forEach(t=>$("#tab-"+t).classList.toggle("hidden", t!==b.dataset.tab));
+  ["plan","program","okuma","profil"].forEach(t=>$("#tab-"+t).classList.toggle("hidden", t!==b.dataset.tab));
 });
+
+/* ---------- ÇALIŞMA PLANI ÜRETİCİ ---------- */
+const ILGI_KONU={
+  "Siber güvenlik":"Siber güvenlik (TryHackMe)",
+  "Yapay zekâ":"Yapay zekâ / Python",
+  "Matematik":"Ekstra matematik problemleri",
+  "Oyun geliştirme":"Oyun geliştirme",
+  "Dil öğrenme":"Dil pratiği",
+  "Okuma":"Kitap okuma"
+};
+const HEDEF_ONERI={
+  "Siber güvenlik":"Siber güvenlik uzmanı / AI Red Teamer",
+  "Yapay zekâ":"Yapay zekâ mühendisliği",
+  "Oyun geliştirme":"Oyun geliştiricisi",
+  "Matematik":"Mühendislik / sayısal bir alan",
+  "Dil öğrenme":"Çok dilli kariyer",
+  "Okuma":"Akademik alan / yazarlık"
+};
+
+function serbestDakika(){
+  return {"1 saat":60,"2 saat":120,"3 saat":180,"4 saat+":240}[data.profil.serbest]||120;
+}
+
+function planAlanlari(){
+  const p=data.profil, areas=[];
+  const yurtdisi=/mit|harvard|stanford|imperial|oxford|cmu|yurt ?dışı|abroad|yurtdışı/i.test(p.hedef||"");
+  if(p.kademe==="Ortaokul"){
+    areas.push({konu:"Matematik (LGS)",neden:"LGS'nin belirleyici dersi"});
+    areas.push({konu:"Fen Bilimleri (LGS)",neden:"LGS sayısal"});
+    areas.push({konu:"Türkçe (LGS)",neden:"LGS'de ağırlıklı"});
+  }else if(p.kademe==="Lise"){
+    if(yurtdisi){
+      areas.push({konu:"SAT / Matematik",neden:(p.hedef||"Yurt dışı")+" için SAT şart"});
+      areas.push({konu:"İngilizce",neden:"Yurt dışı için B2+ gerekli"});
+    }else{
+      areas.push({konu:"Matematik (YKS)",neden:"YKS'nin belirleyici dersi"});
+      areas.push({konu:"Sayısal/Sözel tekrar",neden:"YKS hazırlık"});
+    }
+  }else{ // Üniversite
+    areas.push({konu:"Alan dersleri / proje",neden:"Kariyer için derinlik"});
+    areas.push({konu:"İngilizce",neden:"Küresel fırsatlar için"});
+  }
+  (p.ilgi||[]).forEach(i=>{ if(ILGI_KONU[i]) areas.push({konu:ILGI_KONU[i],neden:"İlgi alanın"}); });
+  if(!areas.length) areas.push({konu:"Genel tekrar",neden:"Başlangıç"});
+  return areas;
+}
+
+function renderPlan(){
+  // hedef önerisi
+  const sug=$("#goalSuggest");
+  if(!data.profil.hedef){
+    let oneri="Teknoloji / sayısal bir alan";
+    for(const i of (data.profil.ilgi||[])) if(HEDEF_ONERI[i]){ oneri=HEDEF_ONERI[i]; break; }
+    $("#suggestText").textContent=oneri;
+    sug.style.display="block";
+  }else sug.style.display="none";
+
+  // günlük blokları dağıt
+  const areas=planAlanlari();
+  const total=serbestDakika();
+  const blok=40;
+  const sayi=Math.max(areas.length, Math.floor(total/blok));
+  $("#planInfo").textContent=`${data.profil.kademe} · günde ${data.profil.serbest} serbest zaman · ${areas.length} odak alanı`;
+  let kalan=total, html="";
+  for(let i=0;i<sayi && kalan>=20;i++){
+    const a=areas[i%areas.length];
+    const dk=Math.min(blok,kalan); kalan-=dk;
+    html+=`<div class="lesson"><div><b>${esc(a.konu)}</b><div class="small muted">${esc(a.neden)}</div></div><div class="t">${dk} dk</div></div>`;
+  }
+  $("#plan").innerHTML=html || '<p class="muted small">Serbest zaman çok az görünüyor.</p>';
+}
+
+$("#acceptGoal").onclick=()=>{
+  data.profil.hedef=$("#suggestText").textContent;
+  save(); showApp();
+  $$('.tabbar button').forEach(x=>x.classList.remove('on'));
+  $('.tabbar button[data-tab="plan"]').classList.add('on');
+};
 
 /* ---------- PROGRAM ---------- */
 const GUNLER=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
@@ -288,9 +388,9 @@ function renderBooks(){
 /* ---------- PROFİL ---------- */
 function renderProfile(){
   $("#p-name").textContent=data.profil.ad;
-  $("#p-free").textContent="Serbest zaman: "+data.profil.serbest+"/gün";
+  $("#p-free").textContent="Kademe: "+(data.profil.kademe||"—")+" · Serbest zaman: "+data.profil.serbest+"/gün";
   $("#p-interests").textContent="İlgi alanları: "+(data.profil.ilgi.join(", ")||"—");
-  $("#p-goal").textContent="Hedef: "+data.profil.hedef;
+  $("#p-goal").textContent="Hedef: "+(data.profil.hedef||"belirlenmedi");
 }
 $("#resetBtn").onclick=()=>{
   if(confirm("Rotan sıfırlanacak, emin misin?")){ localStorage.removeItem(KEY); location.reload(); }
