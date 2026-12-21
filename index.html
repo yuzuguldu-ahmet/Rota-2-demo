@@ -17,20 +17,22 @@
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
   body{
     background:
-      radial-gradient(1100px 460px at 50% -8%, color-mix(in srgb,var(--accent) 24%,transparent), transparent 70%),
-      radial-gradient(900px 500px at 100% 100%, color-mix(in srgb,var(--accent2) 16%,transparent), transparent 70%),
+      radial-gradient(1200px 520px at 50% -6%, color-mix(in srgb,var(--accent) 45%,transparent), transparent 72%),
+      radial-gradient(1000px 560px at 100% 105%, color-mix(in srgb,var(--accent2) 32%,transparent), transparent 72%),
+      radial-gradient(700px 400px at 0% 40%, color-mix(in srgb,var(--accent2) 14%,transparent), transparent 70%),
       linear-gradient(165deg,var(--bg),var(--bg2));
     background-attachment:fixed;
     color:var(--metin);font-family:'Inter',system-ui,sans-serif;
     min-height:100vh;max-width:540px;margin:0 auto;padding:16px 16px 90px;transition:color .3s;}
   h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;}
-  h2{font-size:1.05rem;font-weight:700;margin-bottom:4px;letter-spacing:-.01em;}
+  h2{font-size:1.05rem;font-weight:700;margin-bottom:4px;letter-spacing:-.01em;color:var(--accent);}
   .motto{color:var(--soluk);font-size:.88rem;}
   .muted{color:var(--soluk);} .small{font-size:.82rem;} .tiny{font-size:.74rem;}
   i[data-lucide]{width:1em;height:1em;vertical-align:-.12em;}
 
-  .card{background:var(--kart);border:1px solid var(--cizgi);border-radius:18px;padding:18px;margin-top:14px;
-    box-shadow:0 4px 20px rgba(0,0,0,.18);}
+  .card{background:color-mix(in srgb,var(--accent) 6%,var(--kart));
+    border:1px solid color-mix(in srgb,var(--accent) 24%,var(--cizgi));border-radius:18px;padding:18px;margin-top:14px;
+    box-shadow:0 6px 24px rgba(0,0,0,.22);}
   label{display:block;font-size:.82rem;font-weight:600;color:var(--soluk);margin-top:14px;}
   input,select,textarea{width:100%;padding:13px;margin-top:7px;background:var(--bg);color:var(--metin);
     border:1.5px solid var(--cizgi);border-radius:12px;font-size:1rem;font-family:inherit;transition:border .2s;}
