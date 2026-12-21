@@ -218,42 +218,52 @@ const KEY="rota2_data_v2";
 function icons(){ if(window.lucide) lucide.createIcons(); }
 
 /* ---- ilgi alanları (ikonlu) ---- */
-const O=["Ortaokul"], LU=["Lise","Üniversite"];
+const O=["Ortaokul"], L=["Lise"], LU=["Lise","Üniversite"], U=["Üniversite"];
 const ILGILER=[
-  {v:"Siber güvenlik",i:"shield",c:"#22c55e"},        // hacker yeşili
-  {v:"Yapay zekâ",i:"brain",c:"#a855f7"},             // yapay zekâ moru
-  {v:"Yazılım / Kodlama",i:"code",c:"#3b82f6"},       // kod mavisi
-  {v:"Matematik",i:"sigma",c:"#f59e0b"},              // tebeşir/altın
-  {v:"Fen Bilimleri",i:"microscope",c:"#2dd4bf",k:O}, // laboratuvar
-  {v:"Sosyal Bilgiler",i:"map",c:"#d97706",k:O},      // harita/toprak
-  {v:"Türkçe",i:"languages",c:"#f87171",k:O},         // dil
-  {v:"Fizik",i:"atom",c:"#06b6d4",k:LU},              // enerji camgöbeği
-  {v:"Kimya",i:"flask-conical",c:"#10b981",k:LU},     // deney yeşili
-  {v:"Biyoloji",i:"dna",c:"#84cc16",k:LU},            // yaşam/yaprak
-  {v:"Oyun geliştirme",i:"gamepad-2",c:"#ec4899"},    // oyun pembesi
-  {v:"Robotik / Elektronik",i:"bot",c:"#0ea5e9"},     // elektrik mavisi
-  {v:"3D baskı / Maker",i:"box",c:"#f97316"},         // maker turuncusu
-  {v:"Uzay / Astronomi",i:"rocket",c:"#8b5cf6"},      // uzay moru
-  {v:"Trading / Ekonomi",i:"trending-up",c:"#eab308"},// para altını
-  {v:"Girişimcilik",i:"lightbulb",c:"#fcd34d"},       // fikir ampulü
-  {v:"Dil öğrenme",i:"languages",c:"#14b8a6"},        // teal
-  {v:"Okuma",i:"book-open",c:"#e11d48"},              // kitap kırmızısı
-  {v:"Satranç",i:"crown",c:"#a16207"},                // tahta/bronz
-  {v:"Müzik",i:"music",c:"#d946ef"},                  // fuşya
-  {v:"Tasarım / Sanat",i:"palette",c:"#fb7185"},      // sanat pembesi
-  {v:"Edebiyat",i:"book-marked",c:"#ef4444",k:LU},    // klasik kırmızı
-  {v:"Tarih",i:"landmark",c:"#b45309",k:LU},          // sepya
-  {v:"Coğrafya",i:"globe",c:"#0891b2",k:LU},          // okyanus
-  {v:"Felsefe",i:"brain-circuit",c:"#7c3aed",k:LU},   // bilgelik moru
-  {v:"Psikoloji",i:"heart-pulse",c:"#f472b6",k:LU},   // pembe
-  {v:"Sosyoloji",i:"users",c:"#38bdf8",k:LU},         // toplum mavisi
-  {v:"Hukuk",i:"scale",c:"#ca8a04",k:LU},             // adalet altını
-  {v:"Siyaset / Uİ",i:"flag",c:"#dc2626",k:LU},       // koyu kırmızı
-  {v:"Din / İlahiyat",i:"moon-star",c:"#059669"},     // yeşil
-  {v:"Yazarlık",i:"pen-tool",c:"#6366f1"}             // mürekkep indigosu
+  // --- her kademe: ilgi / hobi alanları ---
+  {v:"Siber güvenlik",i:"shield",c:"#22c55e"},
+  {v:"Yapay zekâ",i:"brain",c:"#a855f7"},
+  {v:"Yazılım / Kodlama",i:"code",c:"#3b82f6"},
+  {v:"Matematik",i:"sigma",c:"#f59e0b"},
+  {v:"Oyun geliştirme",i:"gamepad-2",c:"#ec4899"},
+  {v:"Robotik / Elektronik",i:"bot",c:"#0ea5e9"},
+  {v:"3D baskı / Maker",i:"box",c:"#f97316"},
+  {v:"Uzay / Astronomi",i:"rocket",c:"#8b5cf6"},
+  {v:"Trading / Ekonomi",i:"trending-up",c:"#eab308"},
+  {v:"Girişimcilik",i:"lightbulb",c:"#fcd34d"},
+  {v:"Dil öğrenme",i:"languages",c:"#14b8a6"},
+  {v:"Okuma",i:"book-open",c:"#e11d48"},
+  {v:"Satranç",i:"crown",c:"#a16207"},
+  {v:"Müzik",i:"music",c:"#d946ef"},
+  {v:"Tasarım / Sanat",i:"palette",c:"#fb7185"},
+  {v:"Yazarlık",i:"pen-tool",c:"#6366f1"},
+  {v:"Din / İlahiyat",i:"moon-star",c:"#059669"},
+  // --- ortaokul dersleri ---
+  {v:"Fen Bilimleri",i:"microscope",c:"#2dd4bf",k:O},
+  {v:"Sosyal Bilgiler",i:"map",c:"#d97706",k:O},
+  {v:"Türkçe",i:"spell-check",c:"#f87171",k:O},
+  // --- lise dersleri ---
+  {v:"Fizik",i:"atom",c:"#06b6d4",k:L},
+  {v:"Kimya",i:"flask-conical",c:"#10b981",k:L},
+  {v:"Biyoloji",i:"dna",c:"#84cc16",k:L},
+  {v:"Edebiyat",i:"book-marked",c:"#ef4444",k:L},
+  {v:"Tarih",i:"landmark",c:"#b45309",k:L},
+  {v:"Coğrafya",i:"globe",c:"#0891b2",k:L},
+  {v:"Felsefe",i:"brain-circuit",c:"#7c3aed",k:L},
+  // --- lise + üniversite ---
+  {v:"Psikoloji",i:"heart-pulse",c:"#f472b6",k:LU},
+  {v:"Sosyoloji",i:"users",c:"#38bdf8",k:LU},
+  // --- üniversite alanları ---
+  {v:"Mühendislik",i:"settings",c:"#94a3b8",k:U},
+  {v:"Tıp",i:"stethoscope",c:"#f43f5e",k:U},
+  {v:"Hukuk",i:"scale",c:"#ca8a04",k:U},
+  {v:"İşletme / İktisat",i:"briefcase",c:"#65a30d",k:U},
+  {v:"Mimarlık",i:"building-2",c:"#0d9488",k:U},
+  {v:"Veri Bilimi",i:"database",c:"#2563eb",k:U},
+  {v:"Uluslararası İlişkiler",i:"flag",c:"#dc2626",k:U}
 ];
-const ILGI_KONU={"Siber güvenlik":"Siber güvenlik (TryHackMe)","Yapay zekâ":"Yapay zekâ / Python","Yazılım / Kodlama":"Kodlama pratiği","Matematik":"Ekstra matematik problemleri","Fen Bilimleri":"Fen Bilimleri çalışması","Sosyal Bilgiler":"Sosyal Bilgiler çalışması","Türkçe":"Türkçe çalışması","Fizik":"Fizik problemleri","Kimya":"Kimya çalışması","Biyoloji":"Biyoloji çalışması","Oyun geliştirme":"Oyun geliştirme","Robotik / Elektronik":"Robotik / elektronik projesi","3D baskı / Maker":"3D tasarım / baskı","Uzay / Astronomi":"Astronomi okuması","Trading / Ekonomi":"Trading / ekonomi","Girişimcilik":"Girişimcilik / proje","Dil öğrenme":"Dil pratiği","Okuma":"Kitap okuma","Satranç":"Satranç antrenmanı","Müzik":"Enstrüman pratiği","Tasarım / Sanat":"Tasarım / çizim","Edebiyat":"Edebiyat / kitap analizi","Tarih":"Tarih çalışması","Coğrafya":"Coğrafya çalışması","Felsefe":"Felsefe okuması","Psikoloji":"Psikoloji okuması","Sosyoloji":"Sosyoloji çalışması","Hukuk":"Hukuk okuması","Siyaset / Uİ":"Siyaset / güncel olaylar","Din / İlahiyat":"Siyer / din çalışması","Yazarlık":"Yazma pratiği"};
-const HEDEF_ONERI={"Siber güvenlik":"Siber güvenlik uzmanı / AI Red Teamer","Yapay zekâ":"Yapay zekâ mühendisliği","Yazılım / Kodlama":"Yazılım mühendisliği","Matematik":"Mühendislik / sayısal alan","Fen Bilimleri":"Sayısal / fen alanı","Sosyal Bilgiler":"Sosyal bilimler","Türkçe":"Edebiyat / sözel alan","Fizik":"Fizik / mühendislik","Kimya":"Kimya / eczacılık","Biyoloji":"Tıp / biyomühendislik","Oyun geliştirme":"Oyun geliştiricisi","Robotik / Elektronik":"Robotik / elektronik mühendisliği","3D baskı / Maker":"Makine / tasarım mühendisliği","Uzay / Astronomi":"Havacılık-uzay / astrofizik","Trading / Ekonomi":"Ekonomi / finans / trader","Girişimcilik":"Girişimci / kendi şirketin","Dil öğrenme":"Çok dilli kariyer","Okuma":"Akademik alan / yazarlık","Satranç":"Strateji / profesyonel satranç","Müzik":"Müzik / konservatuvar","Tasarım / Sanat":"Tasarım / mimarlık","Edebiyat":"Edebiyat / yazarlık","Tarih":"Tarih / akademisyenlik","Coğrafya":"Coğrafya / şehir planlama","Felsefe":"Felsefe / akademisyenlik","Psikoloji":"Psikoloji / psikiyatri","Sosyoloji":"Sosyoloji / sosyal bilimler","Hukuk":"Hukuk / avukatlık","Siyaset / Uİ":"Uluslararası ilişkiler / diplomatlık","Din / İlahiyat":"İlahiyat / akademisyenlik","Yazarlık":"Yazar / senarist"};
+const ILGI_KONU={"Siber güvenlik":"Siber güvenlik (TryHackMe)","Yapay zekâ":"Yapay zekâ / Python","Yazılım / Kodlama":"Kodlama pratiği","Matematik":"Ekstra matematik problemleri","Fen Bilimleri":"Fen Bilimleri çalışması","Sosyal Bilgiler":"Sosyal Bilgiler çalışması","Türkçe":"Türkçe çalışması","Fizik":"Fizik problemleri","Kimya":"Kimya çalışması","Biyoloji":"Biyoloji çalışması","Oyun geliştirme":"Oyun geliştirme","Robotik / Elektronik":"Robotik / elektronik projesi","3D baskı / Maker":"3D tasarım / baskı","Uzay / Astronomi":"Astronomi okuması","Trading / Ekonomi":"Trading / ekonomi","Girişimcilik":"Girişimcilik / proje","Dil öğrenme":"Dil pratiği","Okuma":"Kitap okuma","Satranç":"Satranç antrenmanı","Müzik":"Enstrüman pratiği","Tasarım / Sanat":"Tasarım / çizim","Edebiyat":"Edebiyat / kitap analizi","Tarih":"Tarih çalışması","Coğrafya":"Coğrafya çalışması","Felsefe":"Felsefe okuması","Psikoloji":"Psikoloji okuması","Sosyoloji":"Sosyoloji çalışması","Hukuk":"Hukuk okuması","Siyaset / Uİ":"Siyaset / güncel olaylar","Din / İlahiyat":"Siyer / din çalışması","Yazarlık":"Yazma pratiği","Mühendislik":"Mühendislik / proje","Tıp":"Tıp / biyoloji çalışması","İşletme / İktisat":"İşletme / iktisat çalışması","Mimarlık":"Mimarlık / tasarım","Veri Bilimi":"Veri bilimi / istatistik","Uluslararası İlişkiler":"Güncel olaylar / siyaset"};
+const HEDEF_ONERI={"Siber güvenlik":"Siber güvenlik uzmanı / AI Red Teamer","Yapay zekâ":"Yapay zekâ mühendisliği","Yazılım / Kodlama":"Yazılım mühendisliği","Matematik":"Mühendislik / sayısal alan","Fen Bilimleri":"Sayısal / fen alanı","Sosyal Bilgiler":"Sosyal bilimler","Türkçe":"Edebiyat / sözel alan","Fizik":"Fizik / mühendislik","Kimya":"Kimya / eczacılık","Biyoloji":"Tıp / biyomühendislik","Oyun geliştirme":"Oyun geliştiricisi","Robotik / Elektronik":"Robotik / elektronik mühendisliği","3D baskı / Maker":"Makine / tasarım mühendisliği","Uzay / Astronomi":"Havacılık-uzay / astrofizik","Trading / Ekonomi":"Ekonomi / finans / trader","Girişimcilik":"Girişimci / kendi şirketin","Dil öğrenme":"Çok dilli kariyer","Okuma":"Akademik alan / yazarlık","Satranç":"Strateji / profesyonel satranç","Müzik":"Müzik / konservatuvar","Tasarım / Sanat":"Tasarım / mimarlık","Edebiyat":"Edebiyat / yazarlık","Tarih":"Tarih / akademisyenlik","Coğrafya":"Coğrafya / şehir planlama","Felsefe":"Felsefe / akademisyenlik","Psikoloji":"Psikoloji / psikiyatri","Sosyoloji":"Sosyoloji / sosyal bilimler","Hukuk":"Hukuk / avukatlık","Siyaset / Uİ":"Uluslararası ilişkiler / diplomatlık","Din / İlahiyat":"İlahiyat / akademisyenlik","Yazarlık":"Yazar / senarist","Mühendislik":"Mühendislik","Tıp":"Tıp / doktorluk","İşletme / İktisat":"İşletme / ekonomist","Mimarlık":"Mimar","Veri Bilimi":"Veri bilimci","Uluslararası İlişkiler":"Uluslararası ilişkiler / diplomatlık"};
 // her ilgi alanına uygun tema (kombinasyona karşılık)
 // ilgi alanına uygun meşhur tema (indeks)
 const ILGI_TEMA={"Siber güvenlik":7,"Yapay zekâ":1,"Yazılım / Kodlama":4,"Uzay / Astronomi":4,"Trading / Ekonomi":5,"Oyun geliştirme":8,"Müzik":3,"Tasarım / Sanat":3,"Biyoloji":10,"Dil öğrenme":2,"Edebiyat":1,"Tarih":5,"Felsefe":3,"Psikoloji":3,"Hukuk":5,"Din / İlahiyat":2,"Yazarlık":1,"Siyaset / Uİ":2,"Fizik":4,"Kimya":10,"Fen Bilimleri":10};
