@@ -15,7 +15,12 @@
     --accent2:#8b5cf6; --metin:#e8ecf3; --soluk:#9aa6bd; --ok:#22c55e;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-  body{background:linear-gradient(160deg,var(--bg),var(--bg2));background-attachment:fixed;
+  body{
+    background:
+      radial-gradient(1100px 460px at 50% -8%, color-mix(in srgb,var(--accent) 24%,transparent), transparent 70%),
+      radial-gradient(900px 500px at 100% 100%, color-mix(in srgb,var(--accent2) 16%,transparent), transparent 70%),
+      linear-gradient(165deg,var(--bg),var(--bg2));
+    background-attachment:fixed;
     color:var(--metin);font-family:'Inter',system-ui,sans-serif;
     min-height:100vh;max-width:540px;margin:0 auto;padding:16px 16px 90px;transition:color .3s;}
   h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;}
@@ -255,7 +260,7 @@ const ILGI_TEMA={"Siber güvenlik":7,"Yapay zekâ":1,"Yazılım / Kodlama":4,"Uz
 
 /* ---- temalar ---- */
 const TEMALAR=[
-  {ad:"Gece Mavisi",bg:"#0b1020",bg2:"#131c3a",kart:"#161f36",cizgi:"#28334f",accent:"#3b82f6",accent2:"#8b5cf6",metin:"#eef2fb",soluk:"#93a0bd"},
+  {ad:"Midnight",bg:"#0b1020",bg2:"#131c3a",kart:"#161f36",cizgi:"#28334f",accent:"#3b82f6",accent2:"#8b5cf6",metin:"#eef2fb",soluk:"#93a0bd"},
   {ad:"Dracula",bg:"#282a36",bg2:"#21222c",kart:"#343746",cizgi:"#44475a",accent:"#bd93f9",accent2:"#ff79c6",metin:"#f8f8f2",soluk:"#6272a4"},
   {ad:"Nord",bg:"#2e3440",bg2:"#272c36",kart:"#3b4252",cizgi:"#434c5e",accent:"#88c0d0",accent2:"#81a1c1",metin:"#eceff4",soluk:"#7b88a1"},
   {ad:"Catppuccin",bg:"#1e1e2e",bg2:"#181825",kart:"#313244",cizgi:"#45475a",accent:"#cba6f7",accent2:"#f5c2e7",metin:"#cdd6f4",soluk:"#a6adc8"},
@@ -265,7 +270,7 @@ const TEMALAR=[
   {ad:"Monokai",bg:"#272822",bg2:"#1e1f1a",kart:"#34352c",cizgi:"#49483e",accent:"#a6e22e",accent2:"#f92672",metin:"#f8f8f2",soluk:"#908e85"},
   {ad:"Synthwave",bg:"#262335",bg2:"#1a1626",kart:"#2a2139",cizgi:"#413a63",accent:"#ff7edb",accent2:"#72f1b8",metin:"#f6f6f6",soluk:"#a59fc0"},
   {ad:"Solarized",bg:"#002b36",bg2:"#00212b",kart:"#073642",cizgi:"#0e4b59",accent:"#268bd2",accent2:"#2aa198",metin:"#c3ccca",soluk:"#586e75"},
-  {ad:"Orman",bg:"#06140f",bg2:"#0a241a",kart:"#0e2419",cizgi:"#1d3a2c",accent:"#10b981",accent2:"#14b8a6",metin:"#e7f6f0",soluk:"#8fbaa8"},
+  {ad:"Evergreen",bg:"#06140f",bg2:"#0a241a",kart:"#0e2419",cizgi:"#1d3a2c",accent:"#10b981",accent2:"#14b8a6",metin:"#e7f6f0",soluk:"#8fbaa8"},
   {ad:"Catppuccin Latte",bg:"#eff1f5",bg2:"#e6e9ef",kart:"#ffffff",cizgi:"#ccd0da",accent:"#8839ef",accent2:"#ea76cb",metin:"#4c4f69",soluk:"#6c6f85"}
 ];
 function temaUygula(idx){

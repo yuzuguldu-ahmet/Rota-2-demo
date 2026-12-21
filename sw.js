@@ -1,5 +1,5 @@
 // Rota 2.0 service worker — basit önbellek, çevrimdışı açılış
-const CACHE = "rota2-v4";
+const CACHE = "rota2-v5";
 const FILES = [
   "./",
   "./index.html",
