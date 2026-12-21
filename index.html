@@ -215,21 +215,24 @@ function icons(){ if(window.lucide) lucide.createIcons(); }
 /* ---- ilgi alanları (ikonlu) ---- */
 const ILGILER=[
   {v:"Siber güvenlik",i:"shield",c:"#22c55e"},{v:"Yapay zekâ",i:"brain",c:"#a855f7"},{v:"Yazılım / Kodlama",i:"code",c:"#3b82f6"},
-  {v:"Matematik",i:"sigma",c:"#f59e0b"},{v:"Fizik",i:"atom",c:"#06b6d4"},{v:"Kimya",i:"flask-conical",c:"#10b981"},
-  {v:"Biyoloji",i:"dna",c:"#84cc16"},{v:"Oyun geliştirme",i:"gamepad-2",c:"#ec4899"},{v:"Robotik / Elektronik",i:"bot",c:"#0ea5e9"},
+  {v:"Matematik",i:"sigma",c:"#f59e0b"},
+  {v:"Fen Bilimleri",i:"microscope",c:"#2dd4bf",k:["Ortaokul"]},
+  {v:"Fizik",i:"atom",c:"#06b6d4",k:["Lise","Üniversite"]},{v:"Kimya",i:"flask-conical",c:"#10b981",k:["Lise","Üniversite"]},
+  {v:"Biyoloji",i:"dna",c:"#84cc16",k:["Lise","Üniversite"]},
+  {v:"Oyun geliştirme",i:"gamepad-2",c:"#ec4899"},{v:"Robotik / Elektronik",i:"bot",c:"#0ea5e9"},
   {v:"3D baskı / Maker",i:"box",c:"#f97316"},{v:"Uzay / Astronomi",i:"rocket",c:"#8b5cf6"},{v:"Trading / Ekonomi",i:"trending-up",c:"#eab308"},
-  {v:"Girişimcilik",i:"lightbulb",c:"#facc15"},{v:"Dil öğrenme",i:"languages",c:"#14b8a6"},{v:"Okuma",i:"book-open",c:"#f43f5e"},
-  {v:"Satranç",i:"crown",c:"#d97706"},{v:"Müzik",i:"music",c:"#d946ef"},{v:"Tasarım / Sanat",i:"palette",c:"#fb7185"},
-  {v:"Edebiyat",i:"book-marked",c:"#ef4444"},{v:"Tarih",i:"landmark",c:"#d97706"},{v:"Coğrafya",i:"globe",c:"#0ea5e9"},
+  {v:"Girişimcilik",i:"lightbulb",c:"#fcd34d"},{v:"Dil öğrenme",i:"languages",c:"#14b8a6"},{v:"Okuma",i:"book-open",c:"#f43f5e"},
+  {v:"Satranç",i:"crown",c:"#a16207"},{v:"Müzik",i:"music",c:"#d946ef"},{v:"Tasarım / Sanat",i:"palette",c:"#fb7185"},
+  {v:"Edebiyat",i:"book-marked",c:"#ef4444"},{v:"Tarih",i:"landmark",c:"#b45309"},{v:"Coğrafya",i:"globe",c:"#0891b2"},
   {v:"Felsefe",i:"brain-circuit",c:"#7c3aed"},{v:"Psikoloji",i:"heart-pulse",c:"#f472b6"},{v:"Sosyoloji",i:"users",c:"#38bdf8"},
-  {v:"Hukuk",i:"scale",c:"#eab308"},{v:"Siyaset / Uİ",i:"flag",c:"#ef4444"},{v:"Din / İlahiyat",i:"moon-star",c:"#10b981"},
-  {v:"Yazarlık",i:"pen-tool",c:"#8b5cf6"}
+  {v:"Hukuk",i:"scale",c:"#ca8a04"},{v:"Siyaset / Uİ",i:"flag",c:"#dc2626"},{v:"Din / İlahiyat",i:"moon-star",c:"#059669"},
+  {v:"Yazarlık",i:"pen-tool",c:"#6366f1"}
 ];
-const ILGI_KONU={"Siber güvenlik":"Siber güvenlik (TryHackMe)","Yapay zekâ":"Yapay zekâ / Python","Yazılım / Kodlama":"Kodlama pratiği","Matematik":"Ekstra matematik problemleri","Fizik":"Fizik problemleri","Kimya":"Kimya çalışması","Biyoloji":"Biyoloji çalışması","Oyun geliştirme":"Oyun geliştirme","Robotik / Elektronik":"Robotik / elektronik projesi","3D baskı / Maker":"3D tasarım / baskı","Uzay / Astronomi":"Astronomi okuması","Trading / Ekonomi":"Trading / ekonomi","Girişimcilik":"Girişimcilik / proje","Dil öğrenme":"Dil pratiği","Okuma":"Kitap okuma","Satranç":"Satranç antrenmanı","Müzik":"Enstrüman pratiği","Tasarım / Sanat":"Tasarım / çizim","Edebiyat":"Edebiyat / kitap analizi","Tarih":"Tarih çalışması","Coğrafya":"Coğrafya çalışması","Felsefe":"Felsefe okuması","Psikoloji":"Psikoloji okuması","Sosyoloji":"Sosyoloji çalışması","Hukuk":"Hukuk okuması","Siyaset / Uİ":"Siyaset / güncel olaylar","Din / İlahiyat":"Siyer / din çalışması","Yazarlık":"Yazma pratiği"};
-const HEDEF_ONERI={"Siber güvenlik":"Siber güvenlik uzmanı / AI Red Teamer","Yapay zekâ":"Yapay zekâ mühendisliği","Yazılım / Kodlama":"Yazılım mühendisliği","Matematik":"Mühendislik / sayısal alan","Fizik":"Fizik / mühendislik","Kimya":"Kimya / eczacılık","Biyoloji":"Tıp / biyomühendislik","Oyun geliştirme":"Oyun geliştiricisi","Robotik / Elektronik":"Robotik / elektronik mühendisliği","3D baskı / Maker":"Makine / tasarım mühendisliği","Uzay / Astronomi":"Havacılık-uzay / astrofizik","Trading / Ekonomi":"Ekonomi / finans / trader","Girişimcilik":"Girişimci / kendi şirketin","Dil öğrenme":"Çok dilli kariyer","Okuma":"Akademik alan / yazarlık","Satranç":"Strateji / profesyonel satranç","Müzik":"Müzik / konservatuvar","Tasarım / Sanat":"Tasarım / mimarlık","Edebiyat":"Edebiyat / yazarlık","Tarih":"Tarih / akademisyenlik","Coğrafya":"Coğrafya / şehir planlama","Felsefe":"Felsefe / akademisyenlik","Psikoloji":"Psikoloji / psikiyatri","Sosyoloji":"Sosyoloji / sosyal bilimler","Hukuk":"Hukuk / avukatlık","Siyaset / Uİ":"Uluslararası ilişkiler / diplomatlık","Din / İlahiyat":"İlahiyat / akademisyenlik","Yazarlık":"Yazar / senarist"};
+const ILGI_KONU={"Siber güvenlik":"Siber güvenlik (TryHackMe)","Yapay zekâ":"Yapay zekâ / Python","Yazılım / Kodlama":"Kodlama pratiği","Matematik":"Ekstra matematik problemleri","Fen Bilimleri":"Fen Bilimleri çalışması","Fizik":"Fizik problemleri","Kimya":"Kimya çalışması","Biyoloji":"Biyoloji çalışması","Oyun geliştirme":"Oyun geliştirme","Robotik / Elektronik":"Robotik / elektronik projesi","3D baskı / Maker":"3D tasarım / baskı","Uzay / Astronomi":"Astronomi okuması","Trading / Ekonomi":"Trading / ekonomi","Girişimcilik":"Girişimcilik / proje","Dil öğrenme":"Dil pratiği","Okuma":"Kitap okuma","Satranç":"Satranç antrenmanı","Müzik":"Enstrüman pratiği","Tasarım / Sanat":"Tasarım / çizim","Edebiyat":"Edebiyat / kitap analizi","Tarih":"Tarih çalışması","Coğrafya":"Coğrafya çalışması","Felsefe":"Felsefe okuması","Psikoloji":"Psikoloji okuması","Sosyoloji":"Sosyoloji çalışması","Hukuk":"Hukuk okuması","Siyaset / Uİ":"Siyaset / güncel olaylar","Din / İlahiyat":"Siyer / din çalışması","Yazarlık":"Yazma pratiği"};
+const HEDEF_ONERI={"Siber güvenlik":"Siber güvenlik uzmanı / AI Red Teamer","Yapay zekâ":"Yapay zekâ mühendisliği","Yazılım / Kodlama":"Yazılım mühendisliği","Matematik":"Mühendislik / sayısal alan","Fen Bilimleri":"Sayısal / fen alanı","Fizik":"Fizik / mühendislik","Kimya":"Kimya / eczacılık","Biyoloji":"Tıp / biyomühendislik","Oyun geliştirme":"Oyun geliştiricisi","Robotik / Elektronik":"Robotik / elektronik mühendisliği","3D baskı / Maker":"Makine / tasarım mühendisliği","Uzay / Astronomi":"Havacılık-uzay / astrofizik","Trading / Ekonomi":"Ekonomi / finans / trader","Girişimcilik":"Girişimci / kendi şirketin","Dil öğrenme":"Çok dilli kariyer","Okuma":"Akademik alan / yazarlık","Satranç":"Strateji / profesyonel satranç","Müzik":"Müzik / konservatuvar","Tasarım / Sanat":"Tasarım / mimarlık","Edebiyat":"Edebiyat / yazarlık","Tarih":"Tarih / akademisyenlik","Coğrafya":"Coğrafya / şehir planlama","Felsefe":"Felsefe / akademisyenlik","Psikoloji":"Psikoloji / psikiyatri","Sosyoloji":"Sosyoloji / sosyal bilimler","Hukuk":"Hukuk / avukatlık","Siyaset / Uİ":"Uluslararası ilişkiler / diplomatlık","Din / İlahiyat":"İlahiyat / akademisyenlik","Yazarlık":"Yazar / senarist"};
 // her ilgi alanına uygun tema (kombinasyona karşılık)
 // ilgi alanına uygun meşhur tema (indeks)
-const ILGI_TEMA={"Siber güvenlik":7,"Yapay zekâ":1,"Yazılım / Kodlama":4,"Uzay / Astronomi":4,"Trading / Ekonomi":5,"Oyun geliştirme":8,"Müzik":3,"Tasarım / Sanat":3,"Biyoloji":10,"Dil öğrenme":2,"Edebiyat":1,"Tarih":5,"Felsefe":3,"Psikoloji":3,"Hukuk":5,"Din / İlahiyat":2,"Yazarlık":1,"Siyaset / Uİ":2,"Fizik":4,"Kimya":10};
+const ILGI_TEMA={"Siber güvenlik":7,"Yapay zekâ":1,"Yazılım / Kodlama":4,"Uzay / Astronomi":4,"Trading / Ekonomi":5,"Oyun geliştirme":8,"Müzik":3,"Tasarım / Sanat":3,"Biyoloji":10,"Dil öğrenme":2,"Edebiyat":1,"Tarih":5,"Felsefe":3,"Psikoloji":3,"Hukuk":5,"Din / İlahiyat":2,"Yazarlık":1,"Siyaset / Uİ":2,"Fizik":4,"Kimya":10,"Fen Bilimleri":10};
 
 /* ---- temalar ---- */
 const TEMALAR=[
@@ -258,12 +261,19 @@ function load(){ try{const d=JSON.parse(localStorage.getItem(KEY)); if(d)return 
 function save(){ try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){} }
 function esc(s){return(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 
-/* ---- tanışma chip'lerini bas ---- */
-$("#ob-interests").innerHTML=ILGILER.map(x=>`<div class="chip" data-v="${x.v}"><i data-lucide="${x.i}" style="color:${x.c}"></i>${x.v}</div>`).join("");
-icons();
+/* ---- tanışma chip'leri (kademeye göre filtreli) ---- */
 function obSayac(){ const n=$$("#ob-interests .chip.on").length; const el=$("#ob-count");
   el.textContent=n+"/3"; el.style.color=n>=3?"var(--ok)":"var(--accent)"; }
-$$("#ob-interests .chip").forEach(c=>c.onclick=()=>{c.classList.toggle("on");obSayac();});
+function renderInterests(){
+  const kademe=$("#ob-kademe").value;
+  const list=ILGILER.filter(x=>!x.k || x.k.includes(kademe));
+  $("#ob-interests").innerHTML=list.map(x=>`<div class="chip" data-v="${x.v}"><i data-lucide="${x.i}" style="color:${x.c}"></i>${x.v}</div>`).join("");
+  icons();
+  $$("#ob-interests .chip").forEach(c=>c.onclick=()=>{c.classList.toggle("on");obSayac();});
+  obSayac();
+}
+$("#ob-kademe").onchange=renderInterests;
+renderInterests();
 
 $("#ob-save").onclick=()=>{
   const ad=$("#ob-name").value.trim()||"Ahmet";
