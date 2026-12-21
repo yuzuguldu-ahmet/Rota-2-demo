@@ -72,10 +72,22 @@
     <div class="chips" id="ob-interests">
       <div class="chip" data-v="Siber güvenlik">🔐 Siber güvenlik</div>
       <div class="chip" data-v="Yapay zekâ">🤖 Yapay zekâ</div>
+      <div class="chip" data-v="Yazılım / Kodlama">💻 Yazılım / Kodlama</div>
       <div class="chip" data-v="Matematik">➗ Matematik</div>
+      <div class="chip" data-v="Fizik">🔭 Fizik</div>
+      <div class="chip" data-v="Kimya">⚗️ Kimya</div>
+      <div class="chip" data-v="Biyoloji">🧬 Biyoloji</div>
       <div class="chip" data-v="Oyun geliştirme">🎮 Oyun geliştirme</div>
+      <div class="chip" data-v="Robotik / Elektronik">⚙️ Robotik / Elektronik</div>
+      <div class="chip" data-v="3D baskı / Maker">🖨️ 3D baskı / Maker</div>
+      <div class="chip" data-v="Uzay / Astronomi">🚀 Uzay / Astronomi</div>
+      <div class="chip" data-v="Trading / Ekonomi">📈 Trading / Ekonomi</div>
+      <div class="chip" data-v="Girişimcilik">💡 Girişimcilik</div>
       <div class="chip" data-v="Dil öğrenme">🗣️ Dil öğrenme</div>
       <div class="chip" data-v="Okuma">📚 Okuma</div>
+      <div class="chip" data-v="Satranç">♟️ Satranç</div>
+      <div class="chip" data-v="Müzik">🎹 Müzik</div>
+      <div class="chip" data-v="Tasarım / Sanat">🎨 Tasarım / Sanat</div>
     </div>
     <label>Büyük hedefin (yoksa boş bırak, sana öneririm):</label>
     <input id="ob-goal" placeholder="örn: MIT — boş bırakabilirsin">
@@ -245,18 +257,42 @@ $$(".tabbar button").forEach(b=>b.onclick=()=>{
 const ILGI_KONU={
   "Siber güvenlik":"Siber güvenlik (TryHackMe)",
   "Yapay zekâ":"Yapay zekâ / Python",
+  "Yazılım / Kodlama":"Kodlama pratiği",
   "Matematik":"Ekstra matematik problemleri",
+  "Fizik":"Fizik problemleri",
+  "Kimya":"Kimya çalışması",
+  "Biyoloji":"Biyoloji çalışması",
   "Oyun geliştirme":"Oyun geliştirme",
+  "Robotik / Elektronik":"Robotik / elektronik projesi",
+  "3D baskı / Maker":"3D tasarım / baskı projesi",
+  "Uzay / Astronomi":"Astronomi okuması",
+  "Trading / Ekonomi":"Trading / ekonomi çalışması",
+  "Girişimcilik":"Girişimcilik / proje fikri",
   "Dil öğrenme":"Dil pratiği",
-  "Okuma":"Kitap okuma"
+  "Okuma":"Kitap okuma",
+  "Satranç":"Satranç antrenmanı",
+  "Müzik":"Müzik / enstrüman pratiği",
+  "Tasarım / Sanat":"Tasarım / çizim pratiği"
 };
 const HEDEF_ONERI={
   "Siber güvenlik":"Siber güvenlik uzmanı / AI Red Teamer",
   "Yapay zekâ":"Yapay zekâ mühendisliği",
-  "Oyun geliştirme":"Oyun geliştiricisi",
+  "Yazılım / Kodlama":"Yazılım mühendisliği",
   "Matematik":"Mühendislik / sayısal bir alan",
-  "Dil öğrenme":"Çok dilli kariyer",
-  "Okuma":"Akademik alan / yazarlık"
+  "Fizik":"Fizik / mühendislik",
+  "Kimya":"Kimya / eczacılık / mühendislik",
+  "Biyoloji":"Tıp / biyomühendislik",
+  "Oyun geliştirme":"Oyun geliştiricisi",
+  "Robotik / Elektronik":"Robotik / elektronik mühendisliği",
+  "3D baskı / Maker":"Makine / tasarım mühendisliği",
+  "Uzay / Astronomi":"Havacılık-uzay mühendisliği / astrofizik",
+  "Trading / Ekonomi":"Ekonomi / finans / trader",
+  "Girişimcilik":"Girişimci / kendi şirketin",
+  "Dil öğrenme":"Çok dilli kariyer / uluslararası ilişkiler",
+  "Okuma":"Akademik alan / yazarlık",
+  "Satranç":"Strateji / profesyonel satranç",
+  "Müzik":"Müzik / konservatuvar",
+  "Tasarım / Sanat":"Tasarım / mimarlık / sanat"
 };
 
 function serbestDakika(){
