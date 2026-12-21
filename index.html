@@ -158,6 +158,15 @@
   <!-- OKUMA -->
   <div id="tab-okuma" class="hidden">
     <div class="card center">
+      <h2>📖 Toplam okuduğun kitap</h2>
+      <div style="font-size:2.8rem;font-weight:800" class="gap" id="toplamKitap">0</div>
+      <div class="row gap" style="max-width:260px;margin-left:auto;margin-right:auto">
+        <button class="sm ghost" id="kitapEksi">− 1</button>
+        <button class="sm" id="kitapArti">+1 kitap bitirdim</button>
+      </div>
+      <p class="muted tiny gap">Hayatın boyunca okuduğun toplam kitap sayısı.</p>
+    </div>
+    <div class="card center">
       <h2>📚 Okuma Meydan Okuması</h2>
       <p class="muted small">5 kitap · 3,5 ay · hedef <b id="readDeadline"></b></p>
       <div style="font-size:2.2rem;font-weight:800" class="gap"><span id="readDone">0</span>/5</div>
@@ -210,12 +219,16 @@ const ILGILER=[
   {v:"Biyoloji",i:"dna"},{v:"Oyun geliştirme",i:"gamepad-2"},{v:"Robotik / Elektronik",i:"bot"},
   {v:"3D baskı / Maker",i:"box"},{v:"Uzay / Astronomi",i:"rocket"},{v:"Trading / Ekonomi",i:"trending-up"},
   {v:"Girişimcilik",i:"lightbulb"},{v:"Dil öğrenme",i:"languages"},{v:"Okuma",i:"book-open"},
-  {v:"Satranç",i:"crown"},{v:"Müzik",i:"music"},{v:"Tasarım / Sanat",i:"palette"}
+  {v:"Satranç",i:"crown"},{v:"Müzik",i:"music"},{v:"Tasarım / Sanat",i:"palette"},
+  {v:"Edebiyat",i:"book-marked"},{v:"Tarih",i:"landmark"},{v:"Coğrafya",i:"globe"},
+  {v:"Felsefe",i:"brain-circuit"},{v:"Psikoloji",i:"heart-pulse"},{v:"Sosyoloji",i:"users"},
+  {v:"Hukuk",i:"scale"},{v:"Siyaset / Uİ",i:"flag"},{v:"Din / İlahiyat",i:"moon-star"},
+  {v:"Yazarlık",i:"pen-tool"}
 ];
-const ILGI_KONU={"Siber güvenlik":"Siber güvenlik (TryHackMe)","Yapay zekâ":"Yapay zekâ / Python","Yazılım / Kodlama":"Kodlama pratiği","Matematik":"Ekstra matematik problemleri","Fizik":"Fizik problemleri","Kimya":"Kimya çalışması","Biyoloji":"Biyoloji çalışması","Oyun geliştirme":"Oyun geliştirme","Robotik / Elektronik":"Robotik / elektronik projesi","3D baskı / Maker":"3D tasarım / baskı","Uzay / Astronomi":"Astronomi okuması","Trading / Ekonomi":"Trading / ekonomi","Girişimcilik":"Girişimcilik / proje","Dil öğrenme":"Dil pratiği","Okuma":"Kitap okuma","Satranç":"Satranç antrenmanı","Müzik":"Enstrüman pratiği","Tasarım / Sanat":"Tasarım / çizim"};
-const HEDEF_ONERI={"Siber güvenlik":"Siber güvenlik uzmanı / AI Red Teamer","Yapay zekâ":"Yapay zekâ mühendisliği","Yazılım / Kodlama":"Yazılım mühendisliği","Matematik":"Mühendislik / sayısal alan","Fizik":"Fizik / mühendislik","Kimya":"Kimya / eczacılık","Biyoloji":"Tıp / biyomühendislik","Oyun geliştirme":"Oyun geliştiricisi","Robotik / Elektronik":"Robotik / elektronik mühendisliği","3D baskı / Maker":"Makine / tasarım mühendisliği","Uzay / Astronomi":"Havacılık-uzay / astrofizik","Trading / Ekonomi":"Ekonomi / finans / trader","Girişimcilik":"Girişimci / kendi şirketin","Dil öğrenme":"Çok dilli kariyer","Okuma":"Akademik alan / yazarlık","Satranç":"Strateji / profesyonel satranç","Müzik":"Müzik / konservatuvar","Tasarım / Sanat":"Tasarım / mimarlık"};
+const ILGI_KONU={"Siber güvenlik":"Siber güvenlik (TryHackMe)","Yapay zekâ":"Yapay zekâ / Python","Yazılım / Kodlama":"Kodlama pratiği","Matematik":"Ekstra matematik problemleri","Fizik":"Fizik problemleri","Kimya":"Kimya çalışması","Biyoloji":"Biyoloji çalışması","Oyun geliştirme":"Oyun geliştirme","Robotik / Elektronik":"Robotik / elektronik projesi","3D baskı / Maker":"3D tasarım / baskı","Uzay / Astronomi":"Astronomi okuması","Trading / Ekonomi":"Trading / ekonomi","Girişimcilik":"Girişimcilik / proje","Dil öğrenme":"Dil pratiği","Okuma":"Kitap okuma","Satranç":"Satranç antrenmanı","Müzik":"Enstrüman pratiği","Tasarım / Sanat":"Tasarım / çizim","Edebiyat":"Edebiyat / kitap analizi","Tarih":"Tarih çalışması","Coğrafya":"Coğrafya çalışması","Felsefe":"Felsefe okuması","Psikoloji":"Psikoloji okuması","Sosyoloji":"Sosyoloji çalışması","Hukuk":"Hukuk okuması","Siyaset / Uİ":"Siyaset / güncel olaylar","Din / İlahiyat":"Siyer / din çalışması","Yazarlık":"Yazma pratiği"};
+const HEDEF_ONERI={"Siber güvenlik":"Siber güvenlik uzmanı / AI Red Teamer","Yapay zekâ":"Yapay zekâ mühendisliği","Yazılım / Kodlama":"Yazılım mühendisliği","Matematik":"Mühendislik / sayısal alan","Fizik":"Fizik / mühendislik","Kimya":"Kimya / eczacılık","Biyoloji":"Tıp / biyomühendislik","Oyun geliştirme":"Oyun geliştiricisi","Robotik / Elektronik":"Robotik / elektronik mühendisliği","3D baskı / Maker":"Makine / tasarım mühendisliği","Uzay / Astronomi":"Havacılık-uzay / astrofizik","Trading / Ekonomi":"Ekonomi / finans / trader","Girişimcilik":"Girişimci / kendi şirketin","Dil öğrenme":"Çok dilli kariyer","Okuma":"Akademik alan / yazarlık","Satranç":"Strateji / profesyonel satranç","Müzik":"Müzik / konservatuvar","Tasarım / Sanat":"Tasarım / mimarlık","Edebiyat":"Edebiyat / yazarlık","Tarih":"Tarih / akademisyenlik","Coğrafya":"Coğrafya / şehir planlama","Felsefe":"Felsefe / akademisyenlik","Psikoloji":"Psikoloji / psikiyatri","Sosyoloji":"Sosyoloji / sosyal bilimler","Hukuk":"Hukuk / avukatlık","Siyaset / Uİ":"Uluslararası ilişkiler / diplomatlık","Din / İlahiyat":"İlahiyat / akademisyenlik","Yazarlık":"Yazar / senarist"};
 // her ilgi alanına uygun tema (kombinasyona karşılık)
-const ILGI_TEMA={"Siber güvenlik":1,"Yapay zekâ":2,"Uzay / Astronomi":2,"Trading / Ekonomi":6,"Oyun geliştirme":2,"Müzik":5,"Tasarım / Sanat":5,"Biyoloji":1,"Dil öğrenme":4};
+const ILGI_TEMA={"Siber güvenlik":1,"Yapay zekâ":2,"Uzay / Astronomi":2,"Trading / Ekonomi":6,"Oyun geliştirme":2,"Müzik":5,"Tasarım / Sanat":5,"Biyoloji":1,"Dil öğrenme":4,"Edebiyat":5,"Tarih":6,"Felsefe":2,"Psikoloji":5,"Hukuk":6,"Din / İlahiyat":3,"Yazarlık":5,"Siyaset / Uİ":4};
 
 /* ---- temalar ---- */
 const TEMALAR=[
@@ -257,7 +270,7 @@ $("#ob-save").onclick=()=>{
       {ad:"Oyun Teorisi",yazar:"Mete Gündoğan",toplam:0,okunan:0,bitti:false},
       {ad:"Siyer-i Nebi",yazar:"Osman Keskinoğlu",toplam:0,okunan:0,bitti:false},
       {ad:"Yönetim ve Psikoloji",yazar:"Harvard Business Review",toplam:0,okunan:0,bitti:false}],
-    okumaBitis:"5 Nisan 2027", tema, seri:{sayac:0,sonGun:null} };
+    okumaBitis:"5 Nisan 2027", tema, seri:{sayac:0,sonGun:null}, toplamKitap:0 };
   save(); $("#welcome").classList.add("hidden"); start();
 };
 
@@ -342,6 +355,7 @@ function renderSchedule(){
 
 /* ---- okuma ---- */
 function renderBooks(){
+  $("#toplamKitap").textContent=data.toplamKitap||0;
   $("#readDeadline").textContent=data.okumaBitis;
   const done=data.kitaplar.filter(k=>k.bitti).length;
   $("#readDone").textContent=done; $("#readBar").style.width=(done/5*100)+"%";
@@ -363,6 +377,8 @@ function renderThemes(){
   $("#themes").innerHTML=TEMALAR.map((t,i)=>`<div class="theme-opt ${i===(data.tema||0)?'on':''}" data-t="${i}"><span class="swatch" style="background:linear-gradient(135deg,${t.accent},${t.accent2})"></span>${t.ad}</div>`).join("");
   $$("#themes .theme-opt").forEach(o=>o.onclick=()=>{data.tema=+o.dataset.t;save();temaUygula(data.tema);renderThemes();});
 }
+$("#kitapArti").onclick=()=>{data.toplamKitap=(data.toplamKitap||0)+1;save();$("#toplamKitap").textContent=data.toplamKitap;};
+$("#kitapEksi").onclick=()=>{data.toplamKitap=Math.max(0,(data.toplamKitap||0)-1);save();$("#toplamKitap").textContent=data.toplamKitap;};
 $("#resetBtn").onclick=()=>{if(confirm("Rotan sıfırlanacak, emin misin?")){localStorage.removeItem(KEY);location.reload();}};
 
 /* ---- PWA ---- */
