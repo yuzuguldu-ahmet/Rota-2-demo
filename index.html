@@ -3,125 +3,134 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#2b6cf6">
+<meta name="theme-color" content="#3b82f6">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>Rota 2.0</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{background:#0f1420;color:#e8ecf3;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    min-height:100vh;padding:16px;max-width:520px;margin:0 auto;}
-  h1{font-size:1.6rem;} h2{font-size:1.1rem;margin-bottom:10px;}
-  .motto{color:#9aa6bd;font-style:italic;font-size:.9rem;margin-top:4px;}
-  .card{background:#182032;border:1px solid #243049;border-radius:14px;padding:16px;margin-top:14px;}
-  label{display:block;font-size:.85rem;color:#c3cbda;margin-top:10px;}
-  input,select,textarea{width:100%;padding:11px;margin-top:6px;background:#0f1420;color:#e8ecf3;
-    border:1px solid #2c3850;border-radius:9px;font-size:1rem;font-family:inherit;}
-  input:focus,select:focus,textarea:focus{outline:2px solid #2b6cf6;border-color:transparent;}
-  button{padding:11px 14px;border:none;border-radius:9px;background:#2b6cf6;color:#fff;font-size:.95rem;
-    font-weight:600;cursor:pointer;font-family:inherit;}
-  button.ghost{background:#222d45;color:#aebbd6;} button.sm{padding:6px 10px;font-size:.8rem;}
-  button:disabled{opacity:.5;}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
-  .chip{padding:8px 12px;border:1px solid #2c3850;border-radius:20px;background:#0f1420;color:#aebbd6;
-    font-size:.85rem;cursor:pointer;user-select:none;}
-  .chip.on{background:#2b6cf6;border-color:#2b6cf6;color:#fff;}
-  .tabbar{display:flex;gap:6px;position:sticky;top:0;background:#0f1420;padding:10px 0;z-index:5;}
-  .tabbar button{flex:1;background:#182032;color:#9aa6bd;border:1px solid #243049;}
-  .tabbar button.on{background:#2b6cf6;color:#fff;border-color:#2b6cf6;}
-  .hidden{display:none;}
-  .row{display:flex;gap:8px;}
-  .row>*{flex:1;}
-  .lesson{background:#0f1420;border:1px solid #243049;border-radius:10px;padding:10px;margin-top:8px;
+  :root{
+    --bg:#0f1420; --kart:#182032; --cizgi:#243049; --accent:#3b82f6;
+    --accent2:#a855f7; --metin:#e8ecf3; --soluk:#9aa6bd; --ok:#22c55e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{background:var(--bg);color:var(--metin);font-family:'Inter',system-ui,sans-serif;
+    min-height:100vh;max-width:540px;margin:0 auto;padding:16px 16px 90px;transition:background .3s,color .3s;}
+  h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;}
+  h2{font-size:1.05rem;font-weight:700;margin-bottom:4px;letter-spacing:-.01em;}
+  .motto{color:var(--soluk);font-size:.88rem;}
+  .muted{color:var(--soluk);} .small{font-size:.82rem;} .tiny{font-size:.74rem;}
+  i[data-lucide]{width:1em;height:1em;vertical-align:-.12em;}
+
+  .card{background:var(--kart);border:1px solid var(--cizgi);border-radius:18px;padding:18px;margin-top:14px;
+    box-shadow:0 4px 20px rgba(0,0,0,.18);}
+  label{display:block;font-size:.82rem;font-weight:600;color:var(--soluk);margin-top:14px;}
+  input,select,textarea{width:100%;padding:13px;margin-top:7px;background:var(--bg);color:var(--metin);
+    border:1.5px solid var(--cizgi);border-radius:12px;font-size:1rem;font-family:inherit;transition:border .2s;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);}
+  button{padding:13px 16px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-size:.95rem;
+    font-weight:700;cursor:pointer;font-family:inherit;transition:transform .08s,opacity .2s;}
+  button:active{transform:scale(.97);}
+  button.ghost{background:transparent;color:var(--soluk);border:1.5px solid var(--cizgi);}
+  button.sm{padding:8px 12px;font-size:.82rem;border-radius:10px;}
+  button.full{width:100%;}
+
+  /* ikon rozetli chip */
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px;}
+  .chip{display:flex;align-items:center;gap:9px;padding:12px;border:1.5px solid var(--cizgi);border-radius:14px;
+    background:var(--bg);color:var(--metin);font-size:.86rem;font-weight:500;cursor:pointer;transition:.15s;}
+  .chip i{color:var(--accent);font-size:1.15rem;}
+  .chip.on{background:color-mix(in srgb,var(--accent) 16%,var(--bg));border-color:var(--accent);}
+  .chip.on i{color:var(--accent);}
+
+  /* HERO WIDGET */
+  .hero{background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:22px;padding:20px;
+    color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.28);position:relative;overflow:hidden;}
+  .hero h1{font-size:1.35rem;color:#fff;}
+  .hero .sub{opacity:.9;font-size:.85rem;margin-top:2px;}
+  .hero-row{display:flex;gap:10px;margin-top:16px;}
+  .stat{flex:1;background:rgba(255,255,255,.16);border-radius:14px;padding:12px;text-align:center;backdrop-filter:blur(4px);}
+  .stat .n{font-size:1.5rem;font-weight:800;line-height:1;}
+  .stat .l{font-size:.7rem;opacity:.9;margin-top:4px;}
+  .hero .glow{position:absolute;width:180px;height:180px;border-radius:50%;
+    background:rgba(255,255,255,.14);top:-60px;right:-40px;}
+
+  /* alt navigasyon */
+  .tabbar{position:fixed;bottom:0;left:0;right:0;max-width:540px;margin:0 auto;display:flex;
+    background:var(--kart);border-top:1px solid var(--cizgi);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:20;}
+  .tabbar button{flex:1;background:none;color:var(--soluk);display:flex;flex-direction:column;align-items:center;gap:3px;
+    font-size:.68rem;font-weight:600;padding:6px 0;}
+  .tabbar button i{font-size:1.3rem;}
+  .tabbar button.on{color:var(--accent);}
+
+  .lesson{background:var(--bg);border:1px solid var(--cizgi);border-radius:14px;padding:13px;margin-top:9px;
     display:flex;justify-content:space-between;align-items:center;gap:8px;}
-  .lesson .t{font-size:.8rem;color:#7fa6ff;}
-  .lesson.okul{opacity:.75;}
-  .book{background:#0f1420;border:1px solid #243049;border-radius:10px;padding:12px;margin-top:10px;}
-  .book b{color:#e8ecf3;} .book .y{font-size:.82rem;color:#9aa6bd;}
-  .bar{height:8px;background:#243049;border-radius:5px;overflow:hidden;margin-top:8px;}
-  .bar>div{height:100%;background:#1db954;width:0;transition:.3s;}
-  .muted{color:#9aa6bd;font-size:.85rem;}
-  .big{font-size:2rem;font-weight:700;}
-  .center{text-align:center;}
-  .gap{margin-top:14px;}
-  .small{font-size:.8rem;}
-  .done{color:#1db954;}
+  .lesson .t{font-size:.78rem;color:var(--accent);font-weight:700;}
+  .lesson.okul{opacity:.65;}
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;padding:4px 10px;
+    border-radius:20px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);}
+
+  .book{background:var(--bg);border:1px solid var(--cizgi);border-radius:14px;padding:14px;margin-top:11px;}
+  .book b{font-weight:700;} .book .y{font-size:.8rem;color:var(--soluk);margin-top:2px;}
+  .bar{height:9px;background:var(--cizgi);border-radius:6px;overflow:hidden;margin-top:10px;}
+  .bar>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:.4s;}
+  .done{color:var(--ok);font-weight:700;}
+  .center{text-align:center;} .gap{margin-top:14px;} .row{display:flex;gap:9px;} .row>*{flex:1;}
+  .theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px;}
+  .theme-opt{border:2px solid var(--cizgi);border-radius:14px;padding:12px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:600;}
+  .theme-opt.on{border-color:var(--accent);}
+  .swatch{width:34px;height:34px;border-radius:9px;flex-shrink:0;}
+  .hidden{display:none;}
 </style>
 </head>
 <body>
 
-<!-- ======= KARŞILAMA / TANIŞMA ======= -->
+<!-- ======= TANIŞMA ======= -->
 <div id="welcome" class="hidden">
-  <div class="center gap">
-    <h1>🧭 Rota 2.0</h1>
-    <p class="motto">İki günü eşit olan zarardadır.</p>
-  </div>
+  <div class="center gap"><h1>🧭 Rota 2.0</h1><p class="motto">İki günü eşit olan zarardadır.</p></div>
   <div class="card">
-    <h2>Seni biraz tanıyalım 👋</h2>
-    <label>Adın:</label>
+    <h2>Seni biraz tanıyalım</h2>
+    <label>Adın</label>
     <input id="ob-name" placeholder="Ahmet">
     <label>Hangi kademedesin?</label>
-    <select id="ob-kademe">
-      <option>Ortaokul</option><option selected>Lise</option><option>Üniversite</option>
-    </select>
+    <select id="ob-kademe"><option>Ortaokul</option><option selected>Lise</option><option>Üniversite</option></select>
     <label>Günde kaç saat serbest zamanın var?</label>
-    <select id="ob-free">
-      <option>1 saat</option><option selected>2 saat</option><option>3 saat</option><option>4 saat+</option>
-    </select>
-    <label>İlgi alanların (birden fazla seç):</label>
-    <div class="chips" id="ob-interests">
-      <div class="chip" data-v="Siber güvenlik">🔐 Siber güvenlik</div>
-      <div class="chip" data-v="Yapay zekâ">🤖 Yapay zekâ</div>
-      <div class="chip" data-v="Yazılım / Kodlama">💻 Yazılım / Kodlama</div>
-      <div class="chip" data-v="Matematik">➗ Matematik</div>
-      <div class="chip" data-v="Fizik">🔭 Fizik</div>
-      <div class="chip" data-v="Kimya">⚗️ Kimya</div>
-      <div class="chip" data-v="Biyoloji">🧬 Biyoloji</div>
-      <div class="chip" data-v="Oyun geliştirme">🎮 Oyun geliştirme</div>
-      <div class="chip" data-v="Robotik / Elektronik">⚙️ Robotik / Elektronik</div>
-      <div class="chip" data-v="3D baskı / Maker">🖨️ 3D baskı / Maker</div>
-      <div class="chip" data-v="Uzay / Astronomi">🚀 Uzay / Astronomi</div>
-      <div class="chip" data-v="Trading / Ekonomi">📈 Trading / Ekonomi</div>
-      <div class="chip" data-v="Girişimcilik">💡 Girişimcilik</div>
-      <div class="chip" data-v="Dil öğrenme">🗣️ Dil öğrenme</div>
-      <div class="chip" data-v="Okuma">📚 Okuma</div>
-      <div class="chip" data-v="Satranç">♟️ Satranç</div>
-      <div class="chip" data-v="Müzik">🎹 Müzik</div>
-      <div class="chip" data-v="Tasarım / Sanat">🎨 Tasarım / Sanat</div>
-    </div>
-    <label>Büyük hedefin (yoksa boş bırak, sana öneririm):</label>
+    <select id="ob-free"><option>1 saat</option><option selected>2 saat</option><option>3 saat</option><option>4 saat+</option></select>
+    <label>İlgi alanların (birden fazla seç)</label>
+    <div class="chips" id="ob-interests"></div>
+    <label>Büyük hedefin (yoksa boş bırak, sana öneririm)</label>
     <input id="ob-goal" placeholder="örn: MIT — boş bırakabilirsin">
-    <button class="gap" style="width:100%" id="ob-save">Rotamı oluştur 🚀</button>
+    <button class="full gap" id="ob-save">Rotamı oluştur</button>
   </div>
 </div>
 
 <!-- ======= UYGULAMA ======= -->
 <div id="app" class="hidden">
-  <div class="center">
-    <h1 id="hi">Merhaba 👋</h1>
-    <p class="motto" id="goalLine"></p>
-  </div>
-
-  <div class="tabbar">
-    <button data-tab="plan" class="on">🎯 Plan</button>
-    <button data-tab="program">📅 Program</button>
-    <button data-tab="okuma">📚 Okuma</button>
-    <button data-tab="profil">👤 Profil</button>
-  </div>
-
   <!-- PLAN -->
   <div id="tab-plan">
-    <div class="card" id="goalSuggest" style="display:none;border-color:#3a5;">
+    <div class="hero">
+      <div class="glow"></div>
+      <h1 id="hi">Merhaba</h1>
+      <div class="sub" id="goalLine"></div>
+      <div class="hero-row">
+        <div class="stat"><div class="n" id="s-seri">0</div><div class="l">🔥 gün seri</div></div>
+        <div class="stat"><div class="n" id="s-okuma">0/5</div><div class="l">📚 kitap</div></div>
+        <div class="stat"><div class="n" id="s-plan">0</div><div class="l">🎯 odak</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="goalSuggest" style="display:none">
       <h2>🎯 Hedef önerisi</h2>
-      <p class="muted">Hedef belirtmedin, ilgi alanlarına göre öneri:</p>
-      <p class="gap" id="suggestText" style="font-size:1.1rem;color:#7ff0a8;"></p>
+      <p class="muted small">Hedef belirtmedin, ilgi alanlarına göre öneri:</p>
+      <p class="gap" style="font-size:1.1rem;font-weight:700;color:var(--accent)" id="suggestText"></p>
       <button class="sm gap" id="acceptGoal">Bunu hedefim yap</button>
     </div>
+
     <div class="card">
       <h2>Günlük çalışma planı</h2>
       <p class="muted small" id="planInfo"></p>
       <div id="plan" class="gap"></div>
-      <p class="muted small gap">Plan kademene, hedefine ve serbest zamanına göre otomatik hazırlandı. Profilden değiştirebilirsin.</p>
     </div>
   </div>
 
@@ -129,46 +138,29 @@
   <div id="tab-program" class="hidden">
     <div class="card">
       <h2>Ders programı</h2>
-      <p class="muted">Programını iki şekilde ekleyebilirsin.</p>
-
-      <div class="gap">
-        <b class="small">1) Yapay zekâ ile içe aktar</b>
-        <p class="muted small">Ders programının fotoğrafını kendi yapay zekâna (Claude, ChatGPT) at ve şunu iste:<br>
-        <i>"Bu programı satır satır şöyle yaz: Gün, başlangıç, bitiş, ders. Örnek: Cuma, 15:00, 17:00, Fizik"</i><br>
-        Çıkan listeyi kopyala, aşağıya yapıştır.</p>
-        <textarea id="aiPaste" rows="4" placeholder="Pazartesi, 09:00, 09:40, Matematik&#10;Pazartesi, 09:50, 10:30, Fizik"></textarea>
-        <button class="gap sm" id="importBtn">İçe aktar</button>
+      <p class="muted small gap"><b>1) Yapay zekâ ile içe aktar</b></p>
+      <p class="muted tiny">Programının fotoğrafını yapay zekâna at, şunu iste: <i>"Satır satır yaz: Gün, başlangıç, bitiş, ders. Örn: Cuma, 15:00, 17:00, Fizik"</i>. Çıkanı yapıştır.</p>
+      <textarea id="aiPaste" rows="4" placeholder="Pazartesi, 09:00, 09:40, Matematik"></textarea>
+      <button class="sm gap" id="importBtn">İçe aktar</button>
+      <p class="muted small gap"><b>2) Elle ekle</b></p>
+      <div class="row gap">
+        <select id="l-gun"><option>Pazartesi</option><option>Salı</option><option>Çarşamba</option><option>Perşembe</option><option>Cuma</option><option>Cumartesi</option><option>Pazar</option></select>
+        <input id="l-ders" placeholder="Ders / iş">
       </div>
-
-      <div class="gap">
-        <b class="small">2) Elle ekle</b>
-        <div class="row gap">
-          <select id="l-gun">
-            <option>Pazartesi</option><option>Salı</option><option>Çarşamba</option>
-            <option>Perşembe</option><option>Cuma</option><option>Cumartesi</option><option>Pazar</option>
-          </select>
-          <input id="l-ders" placeholder="Ders / iş">
-        </div>
-        <div class="row gap">
-          <input id="l-bas" type="time" value="15:00">
-          <input id="l-bit" type="time" value="16:00">
-          <button class="sm" id="l-ekle">Ekle</button>
-        </div>
+      <div class="row gap">
+        <input id="l-bas" type="time" value="15:00"><input id="l-bit" type="time" value="16:00">
+        <button class="sm" id="l-ekle">Ekle</button>
       </div>
     </div>
-
-    <div class="card">
-      <h2>Haftalık görünüm</h2>
-      <div id="schedule"></div>
-    </div>
+    <div class="card"><h2>Haftalık görünüm</h2><div id="schedule"></div></div>
   </div>
 
   <!-- OKUMA -->
   <div id="tab-okuma" class="hidden">
     <div class="card center">
       <h2>📚 Okuma Meydan Okuması</h2>
-      <p class="muted">5 kitap · 3,5 ay · hedef: <b id="readDeadline"></b></p>
-      <div class="big gap"><span id="readDone">0</span>/5</div>
+      <p class="muted small">5 kitap · 3,5 ay · hedef <b id="readDeadline"></b></p>
+      <div style="font-size:2.2rem;font-weight:800" class="gap"><span id="readDone">0</span>/5</div>
       <div class="bar"><div id="readBar"></div></div>
     </div>
     <div id="books"></div>
@@ -178,264 +170,203 @@
   <div id="tab-profil" class="hidden">
     <div class="card">
       <h2>👤 Profil</h2>
-      <p class="gap"><b id="p-name"></b></p>
-      <p class="muted" id="p-free"></p>
-      <p class="muted" id="p-interests"></p>
-      <p class="muted" id="p-goal"></p>
+      <p class="gap" style="font-size:1.1rem;font-weight:700" id="p-name"></p>
+      <p class="muted small" id="p-free"></p>
+      <p class="muted small" id="p-interests"></p>
+      <p class="muted small" id="p-goal"></p>
+    </div>
+    <div class="card">
+      <h2>🎨 Tema</h2>
+      <p class="muted small">Görünümü değiştir.</p>
+      <div class="theme-grid" id="themes"></div>
     </div>
     <div class="card">
       <h2>Hesap</h2>
-      <p class="muted small">Çok kullanıcılı giriş (e-posta + şifre) yakında eklenecek. Şu an her şey sadece bu cihazda, güvende tutuluyor.</p>
+      <p class="muted tiny">Çok kullanıcılı giriş (e-posta/şifre) yakında. Şu an her şey bu cihazda, güvende.</p>
       <button class="ghost gap sm" id="resetBtn">Rotamı sıfırla</button>
     </div>
-    <p class="muted small center gap">Rota 2.0 — Ahmet'in Rotası 🧭</p>
+    <p class="muted tiny center gap">Rota 2.0 — Ahmet'in Rotası 🧭</p>
+  </div>
+
+  <!-- ALT NAVİGASYON -->
+  <div class="tabbar">
+    <button data-tab="plan" class="on"><i data-lucide="target"></i>Plan</button>
+    <button data-tab="program"><i data-lucide="calendar-days"></i>Program</button>
+    <button data-tab="okuma"><i data-lucide="book-open"></i>Okuma</button>
+    <button data-tab="profil"><i data-lucide="user"></i>Profil</button>
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
 <script>
-const $=s=>document.querySelector(s);
-const $$=s=>document.querySelectorAll(s);
-const KEY="rota2_data_v1";
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const KEY="rota2_data_v2";
+function icons(){ if(window.lucide) lucide.createIcons(); }
 
-const VARSAYILAN_KITAPLAR=[
-  {ad:"İnsan İnsana", yazar:"Doğan Cüceloğlu", toplam:0, okunan:0, bitti:false},
-  {ad:"Fareler ve İnsanlar", yazar:"John Steinbeck", toplam:0, okunan:0, bitti:false},
-  {ad:"Oyun Teorisi", yazar:"Mete Gündoğan", toplam:0, okunan:0, bitti:false},
-  {ad:"Siyer-i Nebi", yazar:"Osman Keskinoğlu", toplam:0, okunan:0, bitti:false},
-  {ad:"Yönetim ve Psikoloji", yazar:"Harvard Business Review", toplam:0, okunan:0, bitti:false}
+/* ---- ilgi alanları (ikonlu) ---- */
+const ILGILER=[
+  {v:"Siber güvenlik",i:"shield"},{v:"Yapay zekâ",i:"brain"},{v:"Yazılım / Kodlama",i:"code"},
+  {v:"Matematik",i:"sigma"},{v:"Fizik",i:"atom"},{v:"Kimya",i:"flask-conical"},
+  {v:"Biyoloji",i:"dna"},{v:"Oyun geliştirme",i:"gamepad-2"},{v:"Robotik / Elektronik",i:"bot"},
+  {v:"3D baskı / Maker",i:"box"},{v:"Uzay / Astronomi",i:"rocket"},{v:"Trading / Ekonomi",i:"trending-up"},
+  {v:"Girişimcilik",i:"lightbulb"},{v:"Dil öğrenme",i:"languages"},{v:"Okuma",i:"book-open"},
+  {v:"Satranç",i:"crown"},{v:"Müzik",i:"music"},{v:"Tasarım / Sanat",i:"palette"}
 ];
+const ILGI_KONU={"Siber güvenlik":"Siber güvenlik (TryHackMe)","Yapay zekâ":"Yapay zekâ / Python","Yazılım / Kodlama":"Kodlama pratiği","Matematik":"Ekstra matematik problemleri","Fizik":"Fizik problemleri","Kimya":"Kimya çalışması","Biyoloji":"Biyoloji çalışması","Oyun geliştirme":"Oyun geliştirme","Robotik / Elektronik":"Robotik / elektronik projesi","3D baskı / Maker":"3D tasarım / baskı","Uzay / Astronomi":"Astronomi okuması","Trading / Ekonomi":"Trading / ekonomi","Girişimcilik":"Girişimcilik / proje","Dil öğrenme":"Dil pratiği","Okuma":"Kitap okuma","Satranç":"Satranç antrenmanı","Müzik":"Enstrüman pratiği","Tasarım / Sanat":"Tasarım / çizim"};
+const HEDEF_ONERI={"Siber güvenlik":"Siber güvenlik uzmanı / AI Red Teamer","Yapay zekâ":"Yapay zekâ mühendisliği","Yazılım / Kodlama":"Yazılım mühendisliği","Matematik":"Mühendislik / sayısal alan","Fizik":"Fizik / mühendislik","Kimya":"Kimya / eczacılık","Biyoloji":"Tıp / biyomühendislik","Oyun geliştirme":"Oyun geliştiricisi","Robotik / Elektronik":"Robotik / elektronik mühendisliği","3D baskı / Maker":"Makine / tasarım mühendisliği","Uzay / Astronomi":"Havacılık-uzay / astrofizik","Trading / Ekonomi":"Ekonomi / finans / trader","Girişimcilik":"Girişimci / kendi şirketin","Dil öğrenme":"Çok dilli kariyer","Okuma":"Akademik alan / yazarlık","Satranç":"Strateji / profesyonel satranç","Müzik":"Müzik / konservatuvar","Tasarım / Sanat":"Tasarım / mimarlık"};
+// her ilgi alanına uygun tema (kombinasyona karşılık)
+const ILGI_TEMA={"Siber güvenlik":1,"Yapay zekâ":2,"Uzay / Astronomi":2,"Trading / Ekonomi":6,"Oyun geliştirme":2,"Müzik":5,"Tasarım / Sanat":5,"Biyoloji":1,"Dil öğrenme":4};
+
+/* ---- temalar ---- */
+const TEMALAR=[
+  {ad:"Gece Mavisi",bg:"#0f1420",kart:"#182032",cizgi:"#243049",accent:"#3b82f6",accent2:"#6366f1",metin:"#e8ecf3",soluk:"#9aa6bd"},
+  {ad:"Siber Yeşil",bg:"#07120b",kart:"#0f2016",cizgi:"#1c3a28",accent:"#22c55e",accent2:"#10b981",metin:"#e6f5ec",soluk:"#8fb9a0"},
+  {ad:"Mor Galaksi",bg:"#120a1f",kart:"#1d132e",cizgi:"#32214d",accent:"#a855f7",accent2:"#6366f1",metin:"#efe8f7",soluk:"#b0a0c4"},
+  {ad:"Okyanus",bg:"#07141a",kart:"#0f2730",cizgi:"#1c3f4d",accent:"#06b6d4",accent2:"#3b82f6",metin:"#e8f3f5",soluk:"#8fb3bd"},
+  {ad:"Gün Batımı",bg:"#1a0f0b",kart:"#2a1812",cizgi:"#452a1e",accent:"#f97316",accent2:"#ef4444",metin:"#f7ece8",soluk:"#c4a99a"},
+  {ad:"Gül",bg:"#1a0f14",kart:"#2a1822",cizgi:"#452a3a",accent:"#ec4899",accent2:"#a855f7",metin:"#f7e8f0",soluk:"#c49ab0"},
+  {ad:"Altın",bg:"#141109",kart:"#231d10",cizgi:"#3d3115",accent:"#eab308",accent2:"#f97316",metin:"#f5f0e0",soluk:"#bdb08f"},
+  {ad:"Aydınlık",bg:"#f3f6fc",kart:"#ffffff",cizgi:"#e2e8f3",accent:"#2b6cf6",accent2:"#7c3aed",metin:"#1a2234",soluk:"#64748b"}
+];
+function temaUygula(idx){
+  const t=TEMALAR[idx]||TEMALAR[0], r=document.documentElement.style;
+  r.setProperty("--bg",t.bg);r.setProperty("--kart",t.kart);r.setProperty("--cizgi",t.cizgi);
+  r.setProperty("--accent",t.accent);r.setProperty("--accent2",t.accent2);r.setProperty("--metin",t.metin);r.setProperty("--soluk",t.soluk);
+  const m=document.querySelector('meta[name=theme-color]'); if(m) m.content=t.accent;
+}
 
 let data=load();
-
-function load(){
-  try{ const d=JSON.parse(localStorage.getItem(KEY)); if(d) return d; }catch(e){}
-  return null;
-}
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){} }
-
+function load(){ try{const d=JSON.parse(localStorage.getItem(KEY)); if(d)return d;}catch(e){} return null; }
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){} }
 function esc(s){return(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 
-/* ---------- İLK AÇILIŞ: tanışma mı, uygulama mı? ---------- */
-function start(){
-  if(data && data.profil){ showApp(); }
-  else { $("#welcome").classList.remove("hidden"); }
-}
+/* ---- tanışma chip'lerini bas ---- */
+$("#ob-interests").innerHTML=ILGILER.map(x=>`<div class="chip" data-v="${x.v}"><i data-lucide="${x.i}"></i>${x.v}</div>`).join("");
+icons();
+$$("#ob-interests .chip").forEach(c=>c.onclick=()=>{c.classList.toggle("on");});
 
-/* ---------- TANIŞMA ---------- */
-$$("#ob-interests .chip").forEach(c=>c.onclick=()=>c.classList.toggle("on"));
 $("#ob-save").onclick=()=>{
   const ad=$("#ob-name").value.trim()||"Ahmet";
   const ilgi=[...$$("#ob-interests .chip.on")].map(c=>c.dataset.v);
-  data={
-    profil:{ ad, kademe:$("#ob-kademe").value, serbest:$("#ob-free").value, ilgi, hedef:$("#ob-goal").value.trim() },
-    program:[],
-    kitaplar:JSON.parse(JSON.stringify(VARSAYILAN_KITAPLAR)),
-    okumaBitis:"5 Nisan 2027"
-  };
-  save();
-  $("#welcome").classList.add("hidden");
-  showApp();
+  // ilk ilgi alanına göre tema seç
+  let tema=0; for(const i of ilgi) if(i in ILGI_TEMA){tema=ILGI_TEMA[i];break;}
+  data={ profil:{ad,kademe:$("#ob-kademe").value,serbest:$("#ob-free").value,ilgi,hedef:$("#ob-goal").value.trim()},
+    program:[], kitaplar:[
+      {ad:"İnsan İnsana",yazar:"Doğan Cüceloğlu",toplam:0,okunan:0,bitti:false},
+      {ad:"Fareler ve İnsanlar",yazar:"John Steinbeck",toplam:0,okunan:0,bitti:false},
+      {ad:"Oyun Teorisi",yazar:"Mete Gündoğan",toplam:0,okunan:0,bitti:false},
+      {ad:"Siyer-i Nebi",yazar:"Osman Keskinoğlu",toplam:0,okunan:0,bitti:false},
+      {ad:"Yönetim ve Psikoloji",yazar:"Harvard Business Review",toplam:0,okunan:0,bitti:false}],
+    okumaBitis:"5 Nisan 2027", tema, seri:{sayac:0,sonGun:null} };
+  save(); $("#welcome").classList.add("hidden"); start();
 };
 
-/* ---------- UYGULAMA ---------- */
+/* ---- seri (streak) ---- */
+function seriGuncelle(){
+  const bugun=new Date().toDateString();
+  const dun=new Date(Date.now()-86400000).toDateString();
+  if(!data.seri) data.seri={sayac:0,sonGun:null};
+  if(data.seri.sonGun===bugun){}
+  else if(data.seri.sonGun===dun){ data.seri.sayac++; data.seri.sonGun=bugun; }
+  else { data.seri.sayac=1; data.seri.sonGun=bugun; }
+  save();
+}
+
+/* ---- başlat ---- */
+function start(){
+  if(data && data.profil){ temaUygula(data.tema||0); seriGuncelle(); showApp(); }
+  else { temaUygula(0); $("#welcome").classList.remove("hidden"); }
+}
+
 function showApp(){
   $("#app").classList.remove("hidden");
-  $("#hi").textContent="Merhaba "+esc(data.profil.ad)+" 👋";
-  const h=data.profil.hedef;
-  $("#goalLine").textContent = h ? ("Hedef: "+esc(h)) : "Hedef henüz belirlenmedi";
-  renderPlan(); renderSchedule(); renderBooks(); renderProfile();
+  $("#hi").textContent="Merhaba "+esc(data.profil.ad);
+  $("#goalLine").textContent=data.profil.hedef?("Hedef: "+esc(data.profil.hedef)):"Hedef henüz belirlenmedi";
+  renderPlan(); renderSchedule(); renderBooks(); renderProfile(); renderThemes();
+  // hero istatistikleri
+  $("#s-seri").textContent=data.seri.sayac;
+  $("#s-okuma").textContent=data.kitaplar.filter(k=>k.bitti).length+"/5";
+  icons();
 }
 
 /* sekmeler */
 $$(".tabbar button").forEach(b=>b.onclick=()=>{
-  $$(".tabbar button").forEach(x=>x.classList.remove("on"));
-  b.classList.add("on");
-  ["plan","program","okuma","profil"].forEach(t=>$("#tab-"+t).classList.toggle("hidden", t!==b.dataset.tab));
+  $$(".tabbar button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+  ["plan","program","okuma","profil"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));
+  window.scrollTo(0,0);
 });
 
-/* ---------- ÇALIŞMA PLANI ÜRETİCİ ---------- */
-const ILGI_KONU={
-  "Siber güvenlik":"Siber güvenlik (TryHackMe)",
-  "Yapay zekâ":"Yapay zekâ / Python",
-  "Yazılım / Kodlama":"Kodlama pratiği",
-  "Matematik":"Ekstra matematik problemleri",
-  "Fizik":"Fizik problemleri",
-  "Kimya":"Kimya çalışması",
-  "Biyoloji":"Biyoloji çalışması",
-  "Oyun geliştirme":"Oyun geliştirme",
-  "Robotik / Elektronik":"Robotik / elektronik projesi",
-  "3D baskı / Maker":"3D tasarım / baskı projesi",
-  "Uzay / Astronomi":"Astronomi okuması",
-  "Trading / Ekonomi":"Trading / ekonomi çalışması",
-  "Girişimcilik":"Girişimcilik / proje fikri",
-  "Dil öğrenme":"Dil pratiği",
-  "Okuma":"Kitap okuma",
-  "Satranç":"Satranç antrenmanı",
-  "Müzik":"Müzik / enstrüman pratiği",
-  "Tasarım / Sanat":"Tasarım / çizim pratiği"
-};
-const HEDEF_ONERI={
-  "Siber güvenlik":"Siber güvenlik uzmanı / AI Red Teamer",
-  "Yapay zekâ":"Yapay zekâ mühendisliği",
-  "Yazılım / Kodlama":"Yazılım mühendisliği",
-  "Matematik":"Mühendislik / sayısal bir alan",
-  "Fizik":"Fizik / mühendislik",
-  "Kimya":"Kimya / eczacılık / mühendislik",
-  "Biyoloji":"Tıp / biyomühendislik",
-  "Oyun geliştirme":"Oyun geliştiricisi",
-  "Robotik / Elektronik":"Robotik / elektronik mühendisliği",
-  "3D baskı / Maker":"Makine / tasarım mühendisliği",
-  "Uzay / Astronomi":"Havacılık-uzay mühendisliği / astrofizik",
-  "Trading / Ekonomi":"Ekonomi / finans / trader",
-  "Girişimcilik":"Girişimci / kendi şirketin",
-  "Dil öğrenme":"Çok dilli kariyer / uluslararası ilişkiler",
-  "Okuma":"Akademik alan / yazarlık",
-  "Satranç":"Strateji / profesyonel satranç",
-  "Müzik":"Müzik / konservatuvar",
-  "Tasarım / Sanat":"Tasarım / mimarlık / sanat"
-};
-
-function serbestDakika(){
-  return {"1 saat":60,"2 saat":120,"3 saat":180,"4 saat+":240}[data.profil.serbest]||120;
-}
-
+/* ---- plan ---- */
+function serbestDakika(){return {"1 saat":60,"2 saat":120,"3 saat":180,"4 saat+":240}[data.profil.serbest]||120;}
 function planAlanlari(){
-  const p=data.profil, areas=[];
-  const yurtdisi=/mit|harvard|stanford|imperial|oxford|cmu|yurt ?dışı|abroad|yurtdışı/i.test(p.hedef||"");
-  if(p.kademe==="Ortaokul"){
-    areas.push({konu:"Matematik (LGS)",neden:"LGS'nin belirleyici dersi"});
-    areas.push({konu:"Fen Bilimleri (LGS)",neden:"LGS sayısal"});
-    areas.push({konu:"Türkçe (LGS)",neden:"LGS'de ağırlıklı"});
-  }else if(p.kademe==="Lise"){
-    if(yurtdisi){
-      areas.push({konu:"SAT / Matematik",neden:(p.hedef||"Yurt dışı")+" için SAT şart"});
-      areas.push({konu:"İngilizce",neden:"Yurt dışı için B2+ gerekli"});
-    }else{
-      areas.push({konu:"Matematik (YKS)",neden:"YKS'nin belirleyici dersi"});
-      areas.push({konu:"Sayısal/Sözel tekrar",neden:"YKS hazırlık"});
-    }
-  }else{ // Üniversite
-    areas.push({konu:"Alan dersleri / proje",neden:"Kariyer için derinlik"});
-    areas.push({konu:"İngilizce",neden:"Küresel fırsatlar için"});
-  }
-  (p.ilgi||[]).forEach(i=>{ if(ILGI_KONU[i]) areas.push({konu:ILGI_KONU[i],neden:"İlgi alanın"}); });
-  if(!areas.length) areas.push({konu:"Genel tekrar",neden:"Başlangıç"});
+  const p=data.profil,areas=[];
+  const yd=/mit|harvard|stanford|imperial|oxford|cmu|yurt ?dışı|yurtdışı|abroad/i.test(p.hedef||"");
+  if(p.kademe==="Ortaokul"){areas.push({k:"Matematik (LGS)",n:"LGS'nin belirleyici dersi"},{k:"Fen Bilimleri (LGS)",n:"LGS sayısal"},{k:"Türkçe (LGS)",n:"LGS'de ağırlıklı"});}
+  else if(p.kademe==="Lise"){ if(yd){areas.push({k:"SAT / Matematik",n:(p.hedef||"Yurt dışı")+" için SAT şart"},{k:"İngilizce",n:"Yurt dışı için B2+ gerekli"});} else {areas.push({k:"Matematik (YKS)",n:"YKS'nin belirleyici dersi"},{k:"Sayısal/Sözel tekrar",n:"YKS hazırlık"});} }
+  else {areas.push({k:"Alan dersleri / proje",n:"Kariyer için derinlik"},{k:"İngilizce",n:"Küresel fırsatlar"});}
+  (p.ilgi||[]).forEach(i=>{if(ILGI_KONU[i])areas.push({k:ILGI_KONU[i],n:"İlgi alanın"});});
+  if(!areas.length)areas.push({k:"Genel tekrar",n:"Başlangıç"});
   return areas;
 }
-
 function renderPlan(){
-  // hedef önerisi
   const sug=$("#goalSuggest");
-  if(!data.profil.hedef){
-    let oneri="Teknoloji / sayısal bir alan";
-    for(const i of (data.profil.ilgi||[])) if(HEDEF_ONERI[i]){ oneri=HEDEF_ONERI[i]; break; }
-    $("#suggestText").textContent=oneri;
-    sug.style.display="block";
-  }else sug.style.display="none";
-
-  // günlük blokları dağıt
-  const areas=planAlanlari();
-  const total=serbestDakika();
-  const blok=40;
-  const sayi=Math.max(areas.length, Math.floor(total/blok));
-  $("#planInfo").textContent=`${data.profil.kademe} · günde ${data.profil.serbest} serbest zaman · ${areas.length} odak alanı`;
-  let kalan=total, html="";
-  for(let i=0;i<sayi && kalan>=20;i++){
-    const a=areas[i%areas.length];
-    const dk=Math.min(blok,kalan); kalan-=dk;
-    html+=`<div class="lesson"><div><b>${esc(a.konu)}</b><div class="small muted">${esc(a.neden)}</div></div><div class="t">${dk} dk</div></div>`;
-  }
-  $("#plan").innerHTML=html || '<p class="muted small">Serbest zaman çok az görünüyor.</p>';
+  if(!data.profil.hedef){ let o="Teknoloji / sayısal alan"; for(const i of (data.profil.ilgi||[])) if(HEDEF_ONERI[i]){o=HEDEF_ONERI[i];break;} $("#suggestText").textContent=o; sug.style.display="block"; }
+  else sug.style.display="none";
+  const areas=planAlanlari(), total=serbestDakika(), blok=40;
+  const sayi=Math.max(areas.length,Math.floor(total/blok));
+  $("#planInfo").textContent=`${data.profil.kademe} · günde ${data.profil.serbest} · ${areas.length} odak alanı`;
+  $("#s-plan").textContent=areas.length;
+  let kalan=total,html="";
+  for(let i=0;i<sayi && kalan>=20;i++){ const a=areas[i%areas.length]; const dk=Math.min(blok,kalan); kalan-=dk;
+    html+=`<div class="lesson"><div><b>${esc(a.k)}</b><div class="small muted">${esc(a.n)}</div></div><div class="t">${dk} dk</div></div>`; }
+  $("#plan").innerHTML=html||'<p class="muted small">Serbest zaman çok az.</p>';
 }
+$("#acceptGoal").onclick=()=>{ data.profil.hedef=$("#suggestText").textContent; save(); showApp(); };
 
-$("#acceptGoal").onclick=()=>{
-  data.profil.hedef=$("#suggestText").textContent;
-  save(); showApp();
-  $$('.tabbar button').forEach(x=>x.classList.remove('on'));
-  $('.tabbar button[data-tab="plan"]').classList.add('on');
-};
-
-/* ---------- PROGRAM ---------- */
+/* ---- program ---- */
 const GUNLER=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
-
-$("#l-ekle").onclick=()=>{
-  const ders=$("#l-ders").value.trim(); if(!ders) return;
-  data.program.push({gun:$("#l-gun").value, bas:$("#l-bas").value, bit:$("#l-bit").value, ders});
-  $("#l-ders").value=""; save(); renderSchedule();
-};
-
-$("#importBtn").onclick=()=>{
-  const satirlar=$("#aiPaste").value.split("\n");
-  let eklenen=0;
-  for(const s of satirlar){
-    const p=s.split(",").map(x=>x.trim());
-    if(p.length>=4 && GUNLER.includes(p[0])){
-      data.program.push({gun:p[0], bas:p[1], bit:p[2], ders:p.slice(3).join(", "), okul:true});
-      eklenen++;
-    }
-  }
-  $("#aiPaste").value="";
-  save(); renderSchedule();
-  alert(eklenen+" ders içe aktarıldı.");
-};
-
+$("#l-ekle").onclick=()=>{ const d=$("#l-ders").value.trim(); if(!d)return; data.program.push({gun:$("#l-gun").value,bas:$("#l-bas").value,bit:$("#l-bit").value,ders:d}); $("#l-ders").value=""; save(); renderSchedule(); };
+$("#importBtn").onclick=()=>{ let n=0; for(const s of $("#aiPaste").value.split("\n")){ const p=s.split(",").map(x=>x.trim()); if(p.length>=4&&GUNLER.includes(p[0])){data.program.push({gun:p[0],bas:p[1],bit:p[2],ders:p.slice(3).join(", "),okul:true});n++;} } $("#aiPaste").value=""; save(); renderSchedule(); alert(n+" ders içe aktarıldı."); };
 function renderSchedule(){
   const box=$("#schedule");
-  if(!data.program.length){ box.innerHTML='<p class="muted small">Henüz ders yok. Yukarıdan ekle.</p>'; return; }
-  const siraGun=g=>GUNLER.indexOf(g);
-  const sorted=[...data.program].sort((a,b)=> siraGun(a.gun)-siraGun(b.gun) || a.bas.localeCompare(b.bas));
-  let html="", sonGun="";
-  sorted.forEach((l)=>{
-    const idx=data.program.indexOf(l);
-    if(l.gun!==sonGun){ html+=`<p class="t gap">${l.gun}</p>`; sonGun=l.gun; }
-    html+=`<div class="lesson ${l.okul?'okul':''}">
-      <div><b>${esc(l.ders)}</b><div class="small muted">${l.bas} – ${l.bit}${l.okul?' · okul':''}</div></div>
-      <button class="ghost sm" data-del="${idx}">sil</button></div>`;
-  });
+  if(!data.program.length){box.innerHTML='<p class="muted small">Henüz ders yok. Yukarıdan ekle.</p>';return;}
+  const sg=g=>GUNLER.indexOf(g);
+  const sorted=[...data.program].sort((a,b)=>sg(a.gun)-sg(b.gun)||a.bas.localeCompare(b.bas));
+  let html="",son="";
+  sorted.forEach(l=>{ const idx=data.program.indexOf(l);
+    if(l.gun!==son){html+=`<p class="t gap">${l.gun}</p>`;son=l.gun;}
+    html+=`<div class="lesson ${l.okul?'okul':''}"><div><b>${esc(l.ders)}</b><div class="small muted">${l.bas} – ${l.bit}${l.okul?' · okul':''}</div></div><button class="ghost sm" data-del="${idx}">sil</button></div>`; });
   box.innerHTML=html;
-  box.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
-    data.program.splice(+b.dataset.del,1); save(); renderSchedule();
-  });
+  box.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{data.program.splice(+b.dataset.del,1);save();renderSchedule();});
 }
 
-/* ---------- OKUMA ---------- */
+/* ---- okuma ---- */
 function renderBooks(){
   $("#readDeadline").textContent=data.okumaBitis;
   const done=data.kitaplar.filter(k=>k.bitti).length;
-  $("#readDone").textContent=done;
-  $("#readBar").style.width=(done/5*100)+"%";
-  $("#books").innerHTML=data.kitaplar.map((k,i)=>{
-    const yuzde=k.bitti?100:(k.toplam>0?Math.round(k.okunan/k.toplam*100):0);
-    return `<div class="book">
-      <b>${esc(k.ad)}</b> ${k.bitti?'<span class="done small">✓ bitti</span>':''}
-      <div class="y">${esc(k.yazar)}</div>
-      <div class="bar"><div style="width:${yuzde}%"></div></div>
-      <div class="row gap">
-        <input type="number" min="0" placeholder="okunan" value="${k.okunan||''}" data-ok="${i}">
-        <input type="number" min="0" placeholder="toplam sayfa" value="${k.toplam||''}" data-tp="${i}">
-        <button class="sm ${k.bitti?'ghost':''}" data-bit="${i}">${k.bitti?'geri al':'bitti'}</button>
-      </div></div>`;
-  }).join("");
-  $$("#books [data-ok]").forEach(inp=>inp.onchange=()=>{ data.kitaplar[+inp.dataset.ok].okunan=+inp.value||0; save(); renderBooks(); });
-  $$("#books [data-tp]").forEach(inp=>inp.onchange=()=>{ data.kitaplar[+inp.dataset.tp].toplam=+inp.value||0; save(); renderBooks(); });
-  $$("#books [data-bit]").forEach(b=>b.onclick=()=>{ const k=data.kitaplar[+b.dataset.bit]; k.bitti=!k.bitti; save(); renderBooks(); });
+  $("#readDone").textContent=done; $("#readBar").style.width=(done/5*100)+"%";
+  $("#books").innerHTML=data.kitaplar.map((k,i)=>{ const y=k.bitti?100:(k.toplam>0?Math.round(k.okunan/k.toplam*100):0);
+    return `<div class="book"><b>${esc(k.ad)}</b> ${k.bitti?'<span class="done small">✓ bitti</span>':''}<div class="y">${esc(k.yazar)}</div><div class="bar"><div style="width:${y}%"></div></div><div class="row gap"><input type="number" min="0" placeholder="okunan" value="${k.okunan||''}" data-ok="${i}"><input type="number" min="0" placeholder="toplam" value="${k.toplam||''}" data-tp="${i}"><button class="sm ${k.bitti?'ghost':''}" data-bit="${i}">${k.bitti?'geri al':'bitti'}</button></div></div>`; }).join("");
+  $$("#books [data-ok]").forEach(x=>x.onchange=()=>{data.kitaplar[+x.dataset.ok].okunan=+x.value||0;save();renderBooks();});
+  $$("#books [data-tp]").forEach(x=>x.onchange=()=>{data.kitaplar[+x.dataset.tp].toplam=+x.value||0;save();renderBooks();});
+  $$("#books [data-bit]").forEach(b=>b.onclick=()=>{const k=data.kitaplar[+b.dataset.bit];k.bitti=!k.bitti;save();renderBooks();$("#s-okuma").textContent=data.kitaplar.filter(x=>x.bitti).length+"/5";});
 }
 
-/* ---------- PROFİL ---------- */
+/* ---- profil + tema ---- */
 function renderProfile(){
   $("#p-name").textContent=data.profil.ad;
-  $("#p-free").textContent="Kademe: "+(data.profil.kademe||"—")+" · Serbest zaman: "+data.profil.serbest+"/gün";
-  $("#p-interests").textContent="İlgi alanları: "+(data.profil.ilgi.join(", ")||"—");
+  $("#p-free").textContent="Kademe: "+(data.profil.kademe||"—")+" · Serbest: "+data.profil.serbest+"/gün";
+  $("#p-interests").textContent="İlgi: "+(data.profil.ilgi.join(", ")||"—");
   $("#p-goal").textContent="Hedef: "+(data.profil.hedef||"belirlenmedi");
 }
-$("#resetBtn").onclick=()=>{
-  if(confirm("Rotan sıfırlanacak, emin misin?")){ localStorage.removeItem(KEY); location.reload(); }
-};
-
-/* ---------- PWA ---------- */
-if("serviceWorker" in navigator){
-  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+function renderThemes(){
+  $("#themes").innerHTML=TEMALAR.map((t,i)=>`<div class="theme-opt ${i===(data.tema||0)?'on':''}" data-t="${i}"><span class="swatch" style="background:linear-gradient(135deg,${t.accent},${t.accent2})"></span>${t.ad}</div>`).join("");
+  $$("#themes .theme-opt").forEach(o=>o.onclick=()=>{data.tema=+o.dataset.t;save();temaUygula(data.tema);renderThemes();});
 }
+$("#resetBtn").onclick=()=>{if(confirm("Rotan sıfırlanacak, emin misin?")){localStorage.removeItem(KEY);location.reload();}};
+
+/* ---- PWA ---- */
+if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
 start();
 </script>
