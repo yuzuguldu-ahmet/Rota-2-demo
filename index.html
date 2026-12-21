@@ -11,12 +11,13 @@
 <title>Rota 2.0</title>
 <style>
   :root{
-    --bg:#0f1420; --kart:#182032; --cizgi:#243049; --accent:#3b82f6;
-    --accent2:#a855f7; --metin:#e8ecf3; --soluk:#9aa6bd; --ok:#22c55e;
+    --bg:#0b1020; --bg2:#0f1830; --kart:#161f36; --cizgi:#243049; --accent:#3b82f6;
+    --accent2:#8b5cf6; --metin:#e8ecf3; --soluk:#9aa6bd; --ok:#22c55e;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-  body{background:var(--bg);color:var(--metin);font-family:'Inter',system-ui,sans-serif;
-    min-height:100vh;max-width:540px;margin:0 auto;padding:16px 16px 90px;transition:background .3s,color .3s;}
+  body{background:linear-gradient(160deg,var(--bg),var(--bg2));background-attachment:fixed;
+    color:var(--metin);font-family:'Inter',system-ui,sans-serif;
+    min-height:100vh;max-width:540px;margin:0 auto;padding:16px 16px 90px;transition:color .3s;}
   h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;}
   h2{font-size:1.05rem;font-weight:700;margin-bottom:4px;letter-spacing:-.01em;}
   .motto{color:var(--soluk);font-size:.88rem;}
@@ -40,9 +41,8 @@
   .chips{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px;}
   .chip{display:flex;align-items:center;gap:9px;padding:12px;border:1.5px solid var(--cizgi);border-radius:14px;
     background:var(--bg);color:var(--metin);font-size:.86rem;font-weight:500;cursor:pointer;transition:.15s;}
-  .chip i{color:var(--accent);font-size:1.15rem;}
+  .chip i{font-size:1.25rem;}
   .chip.on{background:color-mix(in srgb,var(--accent) 16%,var(--bg));border-color:var(--accent);}
-  .chip.on i{color:var(--accent);}
 
   /* HERO WIDGET */
   .hero{background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:22px;padding:20px;
@@ -97,7 +97,7 @@
     <select id="ob-kademe"><option>Ortaokul</option><option selected>Lise</option><option>Üniversite</option></select>
     <label>Günde kaç saat serbest zamanın var?</label>
     <select id="ob-free"><option>1 saat</option><option selected>2 saat</option><option>3 saat</option><option>4 saat+</option></select>
-    <label>İlgi alanların (birden fazla seç)</label>
+    <label>İlgi alanların (<b>en az 3</b> seç) <span id="ob-count" style="color:var(--accent)">0/3</span></label>
     <div class="chips" id="ob-interests"></div>
     <label>Büyük hedefin (yoksa boş bırak, sana öneririm)</label>
     <input id="ob-goal" placeholder="örn: MIT — boş bırakabilirsin">
@@ -214,16 +214,16 @@ function icons(){ if(window.lucide) lucide.createIcons(); }
 
 /* ---- ilgi alanları (ikonlu) ---- */
 const ILGILER=[
-  {v:"Siber güvenlik",i:"shield"},{v:"Yapay zekâ",i:"brain"},{v:"Yazılım / Kodlama",i:"code"},
-  {v:"Matematik",i:"sigma"},{v:"Fizik",i:"atom"},{v:"Kimya",i:"flask-conical"},
-  {v:"Biyoloji",i:"dna"},{v:"Oyun geliştirme",i:"gamepad-2"},{v:"Robotik / Elektronik",i:"bot"},
-  {v:"3D baskı / Maker",i:"box"},{v:"Uzay / Astronomi",i:"rocket"},{v:"Trading / Ekonomi",i:"trending-up"},
-  {v:"Girişimcilik",i:"lightbulb"},{v:"Dil öğrenme",i:"languages"},{v:"Okuma",i:"book-open"},
-  {v:"Satranç",i:"crown"},{v:"Müzik",i:"music"},{v:"Tasarım / Sanat",i:"palette"},
-  {v:"Edebiyat",i:"book-marked"},{v:"Tarih",i:"landmark"},{v:"Coğrafya",i:"globe"},
-  {v:"Felsefe",i:"brain-circuit"},{v:"Psikoloji",i:"heart-pulse"},{v:"Sosyoloji",i:"users"},
-  {v:"Hukuk",i:"scale"},{v:"Siyaset / Uİ",i:"flag"},{v:"Din / İlahiyat",i:"moon-star"},
-  {v:"Yazarlık",i:"pen-tool"}
+  {v:"Siber güvenlik",i:"shield",c:"#22c55e"},{v:"Yapay zekâ",i:"brain",c:"#a855f7"},{v:"Yazılım / Kodlama",i:"code",c:"#3b82f6"},
+  {v:"Matematik",i:"sigma",c:"#f59e0b"},{v:"Fizik",i:"atom",c:"#06b6d4"},{v:"Kimya",i:"flask-conical",c:"#10b981"},
+  {v:"Biyoloji",i:"dna",c:"#84cc16"},{v:"Oyun geliştirme",i:"gamepad-2",c:"#ec4899"},{v:"Robotik / Elektronik",i:"bot",c:"#0ea5e9"},
+  {v:"3D baskı / Maker",i:"box",c:"#f97316"},{v:"Uzay / Astronomi",i:"rocket",c:"#8b5cf6"},{v:"Trading / Ekonomi",i:"trending-up",c:"#eab308"},
+  {v:"Girişimcilik",i:"lightbulb",c:"#facc15"},{v:"Dil öğrenme",i:"languages",c:"#14b8a6"},{v:"Okuma",i:"book-open",c:"#f43f5e"},
+  {v:"Satranç",i:"crown",c:"#d97706"},{v:"Müzik",i:"music",c:"#d946ef"},{v:"Tasarım / Sanat",i:"palette",c:"#fb7185"},
+  {v:"Edebiyat",i:"book-marked",c:"#ef4444"},{v:"Tarih",i:"landmark",c:"#d97706"},{v:"Coğrafya",i:"globe",c:"#0ea5e9"},
+  {v:"Felsefe",i:"brain-circuit",c:"#7c3aed"},{v:"Psikoloji",i:"heart-pulse",c:"#f472b6"},{v:"Sosyoloji",i:"users",c:"#38bdf8"},
+  {v:"Hukuk",i:"scale",c:"#eab308"},{v:"Siyaset / Uİ",i:"flag",c:"#ef4444"},{v:"Din / İlahiyat",i:"moon-star",c:"#10b981"},
+  {v:"Yazarlık",i:"pen-tool",c:"#8b5cf6"}
 ];
 const ILGI_KONU={"Siber güvenlik":"Siber güvenlik (TryHackMe)","Yapay zekâ":"Yapay zekâ / Python","Yazılım / Kodlama":"Kodlama pratiği","Matematik":"Ekstra matematik problemleri","Fizik":"Fizik problemleri","Kimya":"Kimya çalışması","Biyoloji":"Biyoloji çalışması","Oyun geliştirme":"Oyun geliştirme","Robotik / Elektronik":"Robotik / elektronik projesi","3D baskı / Maker":"3D tasarım / baskı","Uzay / Astronomi":"Astronomi okuması","Trading / Ekonomi":"Trading / ekonomi","Girişimcilik":"Girişimcilik / proje","Dil öğrenme":"Dil pratiği","Okuma":"Kitap okuma","Satranç":"Satranç antrenmanı","Müzik":"Enstrüman pratiği","Tasarım / Sanat":"Tasarım / çizim","Edebiyat":"Edebiyat / kitap analizi","Tarih":"Tarih çalışması","Coğrafya":"Coğrafya çalışması","Felsefe":"Felsefe okuması","Psikoloji":"Psikoloji okuması","Sosyoloji":"Sosyoloji çalışması","Hukuk":"Hukuk okuması","Siyaset / Uİ":"Siyaset / güncel olaylar","Din / İlahiyat":"Siyer / din çalışması","Yazarlık":"Yazma pratiği"};
 const HEDEF_ONERI={"Siber güvenlik":"Siber güvenlik uzmanı / AI Red Teamer","Yapay zekâ":"Yapay zekâ mühendisliği","Yazılım / Kodlama":"Yazılım mühendisliği","Matematik":"Mühendislik / sayısal alan","Fizik":"Fizik / mühendislik","Kimya":"Kimya / eczacılık","Biyoloji":"Tıp / biyomühendislik","Oyun geliştirme":"Oyun geliştiricisi","Robotik / Elektronik":"Robotik / elektronik mühendisliği","3D baskı / Maker":"Makine / tasarım mühendisliği","Uzay / Astronomi":"Havacılık-uzay / astrofizik","Trading / Ekonomi":"Ekonomi / finans / trader","Girişimcilik":"Girişimci / kendi şirketin","Dil öğrenme":"Çok dilli kariyer","Okuma":"Akademik alan / yazarlık","Satranç":"Strateji / profesyonel satranç","Müzik":"Müzik / konservatuvar","Tasarım / Sanat":"Tasarım / mimarlık","Edebiyat":"Edebiyat / yazarlık","Tarih":"Tarih / akademisyenlik","Coğrafya":"Coğrafya / şehir planlama","Felsefe":"Felsefe / akademisyenlik","Psikoloji":"Psikoloji / psikiyatri","Sosyoloji":"Sosyoloji / sosyal bilimler","Hukuk":"Hukuk / avukatlık","Siyaset / Uİ":"Uluslararası ilişkiler / diplomatlık","Din / İlahiyat":"İlahiyat / akademisyenlik","Yazarlık":"Yazar / senarist"};
@@ -232,18 +232,20 @@ const ILGI_TEMA={"Siber güvenlik":1,"Yapay zekâ":2,"Uzay / Astronomi":2,"Tradi
 
 /* ---- temalar ---- */
 const TEMALAR=[
-  {ad:"Gece Mavisi",bg:"#0f1420",kart:"#182032",cizgi:"#243049",accent:"#3b82f6",accent2:"#6366f1",metin:"#e8ecf3",soluk:"#9aa6bd"},
-  {ad:"Siber Yeşil",bg:"#07120b",kart:"#0f2016",cizgi:"#1c3a28",accent:"#22c55e",accent2:"#10b981",metin:"#e6f5ec",soluk:"#8fb9a0"},
-  {ad:"Mor Galaksi",bg:"#120a1f",kart:"#1d132e",cizgi:"#32214d",accent:"#a855f7",accent2:"#6366f1",metin:"#efe8f7",soluk:"#b0a0c4"},
-  {ad:"Okyanus",bg:"#07141a",kart:"#0f2730",cizgi:"#1c3f4d",accent:"#06b6d4",accent2:"#3b82f6",metin:"#e8f3f5",soluk:"#8fb3bd"},
-  {ad:"Gün Batımı",bg:"#1a0f0b",kart:"#2a1812",cizgi:"#452a1e",accent:"#f97316",accent2:"#ef4444",metin:"#f7ece8",soluk:"#c4a99a"},
-  {ad:"Gül",bg:"#1a0f14",kart:"#2a1822",cizgi:"#452a3a",accent:"#ec4899",accent2:"#a855f7",metin:"#f7e8f0",soluk:"#c49ab0"},
-  {ad:"Altın",bg:"#141109",kart:"#231d10",cizgi:"#3d3115",accent:"#eab308",accent2:"#f97316",metin:"#f5f0e0",soluk:"#bdb08f"},
-  {ad:"Aydınlık",bg:"#f3f6fc",kart:"#ffffff",cizgi:"#e2e8f3",accent:"#2b6cf6",accent2:"#7c3aed",metin:"#1a2234",soluk:"#64748b"}
+  {ad:"Gece Mavisi",bg:"#0b1020",bg2:"#131c3a",kart:"#161f36",cizgi:"#28334f",accent:"#3b82f6",accent2:"#8b5cf6",metin:"#eef2fb",soluk:"#93a0bd"},
+  {ad:"Siber Yeşil",bg:"#05140c",bg2:"#082313",kart:"#0e2417",cizgi:"#1d3a28",accent:"#22c55e",accent2:"#a3e635",metin:"#e7f7ec",soluk:"#8fbba0"},
+  {ad:"Mor Galaksi",bg:"#0f0720",bg2:"#1c0d3a",kart:"#1d1333",cizgi:"#33224f",accent:"#a855f7",accent2:"#ec4899",metin:"#f1e9fb",soluk:"#b2a2c8"},
+  {ad:"Okyanus",bg:"#04121a",bg2:"#07202e",kart:"#0d2633",cizgi:"#1c3f4d",accent:"#06b6d4",accent2:"#3b82f6",metin:"#e7f4f7",soluk:"#8fb4be"},
+  {ad:"Gün Batımı",bg:"#190a10",bg2:"#2e0f16",kart:"#2a1620",cizgi:"#4a2432",accent:"#fb7185",accent2:"#f97316",metin:"#fbe9ee",soluk:"#c99fab"},
+  {ad:"Ateş",bg:"#1a0806",bg2:"#2e0e08",kart:"#2a1410",cizgi:"#4a241a",accent:"#f97316",accent2:"#ef4444",metin:"#fbeee8",soluk:"#c9a699"},
+  {ad:"Altın",bg:"#141006",bg2:"#241c0a",kart:"#231d10",cizgi:"#3d3115",accent:"#f59e0b",accent2:"#eab308",metin:"#f7f1e2",soluk:"#bdb08f"},
+  {ad:"Gül",bg:"#180a12",bg2:"#2c0f20",kart:"#2a1822",cizgi:"#4a2a3c",accent:"#ec4899",accent2:"#a855f7",metin:"#fbe9f2",soluk:"#c99ab4"},
+  {ad:"Orman",bg:"#06140f",bg2:"#0a241a",kart:"#0e2419",cizgi:"#1d3a2c",accent:"#10b981",accent2:"#14b8a6",metin:"#e7f6f0",soluk:"#8fbaa8"},
+  {ad:"Aydınlık",bg:"#eef2fb",bg2:"#e3ebf7",kart:"#ffffff",cizgi:"#dde5f3",accent:"#2b6cf6",accent2:"#7c3aed",metin:"#141b2e",soluk:"#5a6782"}
 ];
 function temaUygula(idx){
   const t=TEMALAR[idx]||TEMALAR[0], r=document.documentElement.style;
-  r.setProperty("--bg",t.bg);r.setProperty("--kart",t.kart);r.setProperty("--cizgi",t.cizgi);
+  r.setProperty("--bg",t.bg);r.setProperty("--bg2",t.bg2);r.setProperty("--kart",t.kart);r.setProperty("--cizgi",t.cizgi);
   r.setProperty("--accent",t.accent);r.setProperty("--accent2",t.accent2);r.setProperty("--metin",t.metin);r.setProperty("--soluk",t.soluk);
   const m=document.querySelector('meta[name=theme-color]'); if(m) m.content=t.accent;
 }
@@ -254,13 +256,16 @@ function save(){ try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){} 
 function esc(s){return(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 
 /* ---- tanışma chip'lerini bas ---- */
-$("#ob-interests").innerHTML=ILGILER.map(x=>`<div class="chip" data-v="${x.v}"><i data-lucide="${x.i}"></i>${x.v}</div>`).join("");
+$("#ob-interests").innerHTML=ILGILER.map(x=>`<div class="chip" data-v="${x.v}"><i data-lucide="${x.i}" style="color:${x.c}"></i>${x.v}</div>`).join("");
 icons();
-$$("#ob-interests .chip").forEach(c=>c.onclick=()=>{c.classList.toggle("on");});
+function obSayac(){ const n=$$("#ob-interests .chip.on").length; const el=$("#ob-count");
+  el.textContent=n+"/3"; el.style.color=n>=3?"var(--ok)":"var(--accent)"; }
+$$("#ob-interests .chip").forEach(c=>c.onclick=()=>{c.classList.toggle("on");obSayac();});
 
 $("#ob-save").onclick=()=>{
   const ad=$("#ob-name").value.trim()||"Ahmet";
   const ilgi=[...$$("#ob-interests .chip.on")].map(c=>c.dataset.v);
+  if(ilgi.length<3){ alert("Lütfen en az 3 ilgi alanı seç 🙂"); return; }
   // ilk ilgi alanına göre tema seç
   let tema=0; for(const i of ilgi) if(i in ILGI_TEMA){tema=ILGI_TEMA[i];break;}
   data={ profil:{ad,kademe:$("#ob-kademe").value,serbest:$("#ob-free").value,ilgi,hedef:$("#ob-goal").value.trim()},
